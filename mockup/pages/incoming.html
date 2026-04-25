@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>원부자재 입고검사 — 꽃순이김치 AI MES</title>
+  <link rel="stylesheet" href="../styles/main.css">
+  <style>
+    .inspection-item-row {
+      display: grid;
+      grid-template-columns: 160px 1fr 100px 100px;
+      align-items: center;
+      gap: var(--sp-3);
+      padding: var(--sp-3) 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .inspection-item-row:last-child { border-bottom: none; }
+    .insp-item-name { font-size: var(--text-sm); font-weight: 600; }
+    .insp-item-std  { font-size: var(--text-xs); color: var(--color-text-muted); }
+    .insp-result-input {
+      padding: var(--sp-1) var(--sp-2);
+      border: 1px solid var(--color-border-strong);
+      border-radius: var(--radius-sm);
+      font-size: var(--text-sm);
+      width: 80px;
+      text-align: right;
+    }
+    .step-indicator {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      margin-bottom: var(--sp-6);
+    }
+    .step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--sp-1);
+      flex: 1;
+      position: relative;
+    }
+    .step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 14px;
+      left: 60%;
+      right: -40%;
+      height: 2px;
+      background: var(--color-border);
+    }
+    .step.done:not(:last-child)::after { background: var(--color-primary); }
+    .step-num {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: var(--color-border);
+      color: var(--color-text-muted);
+      font-size: var(--text-xs);
+      font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      z-index: 1;
+    }
+    .step.done .step-num    { background: var(--color-primary); color: #fff; }
+    .step.active .step-num  { background: var(--color-info); color: #fff; }
+    .step-label { font-size: 10px; color: var(--color-text-muted); text-align: center; }
+    .step.active .step-label { color: var(--color-info); font-weight: 600; }
+    .step.done .step-label   { color: var(--color-primary); font-weight: 600; }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- Sidebar (same as index) -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">🥬 꽃순이 MES <span class="logo-badge">AI</span></div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">메인</div>
+      <a class="nav-item" data-page="index.html" href="index.html"><span class="nav-icon">📊</span> 대시보드</a>
+      <div class="nav-section-label">생산관리</div>
+      <a class="nav-item active" data-page="incoming.html" href="incoming.html"><span class="nav-icon">📦</span> 입고검사</a>
+      <a class="nav-item" data-page="inventory.html" href="inventory.html"><span class="nav-icon">🗄️</span> 재고현황 <span class="nav-badge">2</span></a>
+      <a class="nav-item" data-page="production.html" href="production.html"><span class="nav-icon">🏭</span> 생산실적</a>
+      <div class="nav-section-label">품질/출하</div>
+      <a class="nav-item" data-page="quality.html" href="quality.html"><span class="nav-icon">🧪</span> 품질검사</a>
+      <a class="nav-item" href="#"><span class="nav-icon">🚚</span> 출하관리</a>
+      <div class="nav-section-label">AI 분석</div>
+      <a class="nav-item" data-page="ai-monitor.html" href="ai-monitor.html"><span class="nav-icon">🤖</span> AI 이상감지 <span class="nav-badge">3</span></a>
+      <div class="nav-section-label">설정</div>
+      <a class="nav-item" href="#"><span class="nav-icon">⚙️</span> 마스터데이터</a>
+    </nav>
+    <div class="sidebar-footer">v1.0.0-beta · 평창꽃순이김치</div>
+  </aside>
+
+  <div class="main-content">
+    <header class="top-header">
+      <button class="mobile-hamburger">☰</button>
+      <div>
+        <div class="header-title">원부자재 입고검사</div>
+        <div class="breadcrumb">생산관리 › <span>입고검사</span></div>
+      </div>
+      <div class="header-actions" style="margin-left:auto;">
+        <button class="btn btn-primary" onclick="window.showToast('신규 입고 등록 폼이 열립니다.')">+ 신규 입고 등록</button>
+        <div class="header-btn has-alert">🔔</div>
+        <div class="user-avatar">김</div>
+      </div>
+    </header>
+
+    <main class="page-body">
+
+      <!-- ─── Step Indicator ──────────────────────────────── -->
+      <div class="card mb-6" style="padding: var(--sp-5) var(--sp-8);">
+        <div class="step-indicator">
+          <div class="step done">
+            <div class="step-num">✓</div>
+            <div class="step-label">입고 정보<br>등록</div>
+          </div>
+          <div class="step active">
+            <div class="step-num">2</div>
+            <div class="step-label">검사 항목<br>입력</div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-label">결과 판정</div>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-label">입고 확정<br>/ 반품</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── Main Grid: Form + History ──────────────────── -->
+      <div class="bento-grid" style="grid-template-columns: 420px 1fr; gap: var(--sp-5);">
+
+        <!-- LEFT: Registration Form -->
+        <div style="display: flex; flex-direction: column; gap: var(--sp-5);">
+
+          <!-- 입고 기본 정보 -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">입고 기본 정보</div>
+              <span class="badge info">신규</span>
+            </div>
+            <div class="card-body">
+              <form data-mock-submit="입고 정보가 저장되었습니다.">
+                <div class="form-grid form-grid-1" style="gap: var(--sp-4);">
+
+                  <div class="form-grid form-grid-2">
+                    <div class="form-group">
+                      <label class="form-label">입고일자 <span class="required">*</span></label>
+                      <input type="date" class="form-input" value="2026-04-24">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">입고번호</label>
+                      <input type="text" class="form-input" value="INC-2026-0424-007" readonly style="background:var(--color-surface-2);">
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label">품목 <span class="required">*</span></label>
+                    <select class="form-select">
+                      <option value="">-- 품목 선택 --</option>
+                      <optgroup label="원재료">
+                        <option selected>배추 (절임용)</option>
+                        <option>고춧가루 (국산)</option>
+                        <option>마늘 (깐마늘)</option>
+                        <option>생강 (신선)</option>
+                        <option>무 (절임용)</option>
+                      </optgroup>
+                      <optgroup label="부재료">
+                        <option>천일염</option>
+                        <option>젓갈 (새우젓)</option>
+                        <option>설탕</option>
+                      </optgroup>
+                      <optgroup label="포장재">
+                        <option>포장비닐 (1kg용)</option>
+                        <option>포장박스</option>
+                      </optgroup>
+                    </select>
+                  </div>
+
+                  <div class="form-grid form-grid-2">
+                    <div class="form-group">
+                      <label class="form-label">입고 수량 <span class="required">*</span></label>
+                      <div style="position:relative;">
+                        <input type="number" class="form-input" value="2000" style="padding-right: 40px;">
+                        <span style="position:absolute; right:10px; top:50%; transform:translateY(-50%); font-size:var(--text-sm); color:var(--color-text-muted);">kg</span>
+                      </div>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">발주 수량</label>
+                      <input type="number" class="form-input" value="2000" readonly style="background:var(--color-surface-2);">
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label">납품업체 <span class="required">*</span></label>
+                    <select class="form-select">
+                      <option>강원신선농산 (거래처코드: V-001)</option>
+                      <option>평창배추영농조합</option>
+                      <option>국내산고춧가루협동조합</option>
+                    </select>
+                  </div>
+
+                  <div class="form-grid form-grid-2">
+                    <div class="form-group">
+                      <label class="form-label">차량번호</label>
+                      <input type="text" class="form-input" placeholder="12가 3456">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">담당 검사원</label>
+                      <select class="form-select">
+                        <option>박검사 (QC-01)</option>
+                        <option>이검사 (QC-02)</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label">비고</label>
+                    <textarea class="form-textarea" placeholder="특이사항 입력..." style="min-height:60px;"></textarea>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div><!-- /기본정보 -->
+
+          <!-- 검사 항목 입력 -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">검사 항목 입력</div>
+              <span style="font-size:var(--text-xs); color:var(--color-text-muted);">배추(절임용) 기준 적용</span>
+            </div>
+            <div class="card-body">
+              <div class="inspection-item-row" style="font-size:var(--text-xs); font-weight:600; text-transform:uppercase; color:var(--color-text-muted); border-bottom:2px solid var(--color-border);">
+                <div>검사 항목</div>
+                <div>기준값 (범위)</div>
+                <div>측정값</div>
+                <div>단위</div>
+              </div>
+
+              <div class="inspection-item-row">
+                <div><div class="insp-item-name">외관 상태</div><div class="insp-item-std">신선도 · 이물질 無</div></div>
+                <div style="font-size:var(--text-xs); color:var(--color-text-secondary);">이물질 없음, 신선</div>
+                <div><select class="form-select" style="width:90px;padding:4px 6px;font-size:var(--text-xs);"><option>양호</option><option>불량</option></select></div>
+                <div style="font-size:var(--text-xs); color:var(--color-text-muted);">정성</div>
+              </div>
+
+              <div class="inspection-item-row">
+                <div><div class="insp-item-name">수분 함량</div><div class="insp-item-std">93% ± 2%</div></div>
+                <div style="font-size:var(--text-xs); color:var(--color-text-secondary);">91% ~ 95%</div>
+                <div><input type="number" class="insp-result-input" value="93.2"> <span style="font-size:var(--text-xs);">%</span></div>
+                <div><span class="badge pass">합격</span></div>
+              </div>
+
+              <div class="inspection-item-row">
+                <div><div class="insp-item-name">중금속 (Pb)</div><div class="insp-item-std">&lt; 0.3 mg/kg</div></div>
+                <div style="font-size:var(--text-xs); color:var(--color-text-secondary);">0.3 이하</div>
+                <div><input type="number" class="insp-result-input" value="0.05"> <span style="font-size:var(--text-xs);">mg/kg</span></div>
+                <div><span class="badge pass">합격</span></div>
+              </div>
+
+              <div class="inspection-item-row">
+                <div><div class="insp-item-name">농약 잔류</div><div class="insp-item-std">기준치 이내</div></div>
+                <div style="font-size:var(--text-xs); color:var(--color-text-secondary);">불검출 목표</div>
+                <div><select class="form-select" style="width:90px;padding:4px 6px;font-size:var(--text-xs);"><option>불검출</option><option>검출</option></select></div>
+                <div><span class="badge pass">합격</span></div>
+              </div>
+
+              <div class="inspection-item-row">
+                <div><div class="insp-item-name">당도 (Brix)</div><div class="insp-item-std">3.0 ~ 5.0</div></div>
+                <div style="font-size:var(--text-xs); color:var(--color-text-secondary);">3.0 ~ 5.0 °Bx</div>
+                <div><input type="number" class="insp-result-input" value="3.8"> <span style="font-size:var(--text-xs);">°Bx</span></div>
+                <div><span class="badge pass">합격</span></div>
+              </div>
+
+              <div class="inspection-item-row">
+                <div><div class="insp-item-name">미생물 (대장균)</div><div class="insp-item-std">음성</div></div>
+                <div style="font-size:var(--text-xs); color:var(--color-text-secondary);">음성 (Negative)</div>
+                <div><select class="form-select" style="width:90px;padding:4px 6px;font-size:var(--text-xs);"><option>음성</option><option>양성</option></select></div>
+                <div><span class="badge pass">합격</span></div>
+              </div>
+
+              <!-- 종합 판정 -->
+              <div style="margin-top: var(--sp-5);">
+                <div class="form-label" style="margin-bottom: var(--sp-2);">종합 판정 결과 <span class="required">*</span></div>
+                <div class="radio-group">
+                  <label class="radio-option selected-pass" data-value="pass">
+                    <input type="radio" name="result" value="pass" checked>
+                    ✅ 합격
+                  </label>
+                  <label class="radio-option" data-value="cond">
+                    <input type="radio" name="result" value="cond">
+                    ⚡ 조건부합격
+                  </label>
+                  <label class="radio-option" data-value="fail">
+                    <input type="radio" name="result" value="fail">
+                    ❌ 불합격
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-group mt-4">
+                <label class="form-label">검사 소견</label>
+                <textarea class="form-textarea" placeholder="검사 결과 및 특이사항을 입력하세요...">전 항목 기준 이내. 입고 승인 권장.</textarea>
+              </div>
+
+              <div style="display:flex; gap:var(--sp-3); margin-top: var(--sp-5);">
+                <button class="btn btn-outline flex-1" onclick="window.showToast('임시저장되었습니다.', 'warning')">임시저장</button>
+                <button class="btn btn-primary" style="flex:2;" onclick="window.showToast('입고검사 결과가 확정되었습니다. 재고에 반영됩니다.')">검사 완료 · 입고 확정</button>
+              </div>
+            </div>
+          </div><!-- /검사항목 -->
+
+        </div><!-- /LEFT -->
+
+        <!-- RIGHT: History Table -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">입고 이력</div>
+            <div class="section-actions">
+              <!-- Filter -->
+              <select class="form-select" style="width:130px; padding:6px 10px; font-size:var(--text-sm);">
+                <option>전체 결과</option>
+                <option>합격</option>
+                <option>불합격</option>
+                <option>조건부합격</option>
+              </select>
+              <input type="date" class="form-input" value="2026-04-24" style="width:150px; padding:6px 10px; font-size:var(--text-sm);">
+              <button class="btn btn-outline btn-sm">검색</button>
+              <button class="btn btn-ghost btn-sm">Excel 내보내기</button>
+            </div>
+          </div>
+          <div class="card-body" style="padding-top:0; overflow-x:auto;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>입고번호</th>
+                  <th>입고일</th>
+                  <th>품목</th>
+                  <th>납품업체</th>
+                  <th class="col-num">수량(kg)</th>
+                  <th>검사원</th>
+                  <th>결과</th>
+                  <th>처리</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="font-family:var(--font-mono); font-size:var(--text-xs);">INC-2026-0424-006</td>
+                  <td>04/24</td>
+                  <td>고춧가루 (국산)</td>
+                  <td>국내산고춧가루협동조합</td>
+                  <td class="col-num">300</td>
+                  <td>이검사</td>
+                  <td><span class="badge pass">합격</span></td>
+                  <td><button class="btn btn-ghost btn-sm">보기</button></td>
+                </tr>
+                <tr>
+                  <td style="font-family:var(--font-mono); font-size:var(--text-xs);">INC-2026-0424-005</td>
+                  <td>04/24</td>
+                  <td>천일염</td>
+                  <td>(주)삼호소금</td>
+                  <td class="col-num">500</td>
+                  <td>박검사</td>
+                  <td><span class="badge cond">조건부합격</span></td>
+                  <td><button class="btn btn-ghost btn-sm">보기</button></td>
+                </tr>
+                <tr>
+                  <td style="font-family:var(--font-mono); font-size:var(--text-xs);">INC-2026-0423-012</td>
+                  <td>04/23</td>
+                  <td>마늘 (깐마늘)</td>
+                  <td>의성마늘영농조합</td>
+                  <td class="col-num">150</td>
+                  <td>박검사</td>
+                  <td><span class="badge pass">합격</span></td>
+                  <td><button class="btn btn-ghost btn-sm">보기</button></td>
+                </tr>
+                <tr style="background: #fff5f5;">
+                  <td style="font-family:var(--font-mono); font-size:var(--text-xs);">INC-2026-0423-011</td>
+                  <td>04/23</td>
+                  <td>생강 (신선)</td>
+                  <td>전남생강영농조합</td>
+                  <td class="col-num">80</td>
+                  <td>이검사</td>
+                  <td><span class="badge fail">불합격</span></td>
+                  <td><button class="btn btn-danger btn-sm">반품처리</button></td>
+                </tr>
+                <tr>
+                  <td style="font-family:var(--font-mono); font-size:var(--text-xs);">INC-2026-0423-010</td>
+                  <td>04/23</td>
+                  <td>배추 (절임용)</td>
+                  <td>평창배추영농조합</td>
+                  <td class="col-num">1,800</td>
+                  <td>박검사</td>
+                  <td><span class="badge pass">합격</span></td>
+                  <td><button class="btn btn-ghost btn-sm">보기</button></td>
+                </tr>
+                <tr>
+                  <td style="font-family:var(--font-mono); font-size:var(--text-xs);">INC-2026-0422-009</td>
+                  <td>04/22</td>
+                  <td>젓갈 (새우젓)</td>
+                  <td>광천새우젓(주)</td>
+                  <td class="col-num">200</td>
+                  <td>이검사</td>
+                  <td><span class="badge pass">합격</span></td>
+                  <td><button class="btn btn-ghost btn-sm">보기</button></td>
+                </tr>
+                <tr>
+                  <td style="font-family:var(--font-mono); font-size:var(--text-xs);">INC-2026-0422-008</td>
+                  <td>04/22</td>
+                  <td>포장비닐 (1kg용)</td>
+                  <td>(주)그린포장</td>
+                  <td class="col-num col-num">50,000ea</td>
+                  <td>박검사</td>
+                  <td><span class="badge pass">합격</span></td>
+                  <td><button class="btn btn-ghost btn-sm">보기</button></td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- Pagination -->
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-top:var(--sp-4); font-size:var(--text-sm); color:var(--color-text-secondary);">
+              <div>총 47건 (1 / 5 페이지)</div>
+              <div style="display:flex; gap:var(--sp-1);">
+                <button class="btn btn-outline btn-sm">◀ 이전</button>
+                <button class="btn btn-primary btn-sm">1</button>
+                <button class="btn btn-outline btn-sm">2</button>
+                <button class="btn btn-outline btn-sm">3</button>
+                <button class="btn btn-outline btn-sm">다음 ▶</button>
+              </div>
+            </div>
+          </div>
+        </div><!-- /History -->
+
+      </div><!-- /Main Grid -->
+    </main>
+  </div>
+</div>
+<script src="../scripts/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+{
+  "sensorTimeSeries": {
+    "description": "센서 실시간 데이터 — InfluxDB에서 WebSocket으로 스트리밍",
+    "sensorId": "TEMP-003",
+    "sensorName": "숙성실 3구역 온도",
+    "unit": "°C",
+    "normalRange": { "min": 2, "max": 7 },
+    "warningRange": { "min": 0, "max": 9 },
+    "data": [
+      { "timestamp": "2026-04-24T08:00:00+09:00", "value": 5.2, "status": "normal" },
+      { "timestamp": "2026-04-24T08:05:00+09:00", "value": 5.4, "status": "normal" },
+      { "timestamp": "2026-04-24T08:10:00+09:00", "value": 5.8, "status": "normal" },
+      { "timestamp": "2026-04-24T08:15:00+09:00", "value": 6.2, "status": "normal" },
+      { "timestamp": "2026-04-24T08:20:00+09:00", "value": 6.8, "status": "normal" },
+      { "timestamp": "2026-04-24T08:25:00+09:00", "value": 7.3, "status": "warning" },
+      { "timestamp": "2026-04-24T08:30:00+09:00", "value": 7.9, "status": "warning" },
+      { "timestamp": "2026-04-24T08:35:00+09:00", "value": 8.1, "status": "anomaly" },
+      { "timestamp": "2026-04-24T08:40:00+09:00", "value": 8.2, "status": "anomaly" },
+      { "timestamp": "2026-04-24T08:45:00+09:00", "value": 8.0, "status": "anomaly" },
+      { "timestamp": "2026-04-24T08:50:00+09:00", "value": 7.8, "status": "warning" },
+      { "timestamp": "2026-04-24T08:55:00+09:00", "value": 7.5, "status": "warning" }
+    ],
+    "colorLogic": {
+      "normal": "#22c55e",
+      "warning": "#f59e0b",
+      "anomaly": "#ef4444",
+      "normalBand": "rgba(34,197,94,0.1)",
+      "warningBand": "rgba(245,158,11,0.1)"
+    }
+  },
+  "anomalyTimeline": {
+    "description": "이상 발생 타임라인 — 오늘 기준 시간순",
+    "events": [
+      {
+        "id": "ANO-2026-0424-001",
+        "timestamp": "2026-04-24T07:23:00+09:00",
+        "sensor": "PH-002",
+        "location": "절임조 2호",
+        "type": "pH 이상",
+        "severity": "warning",
+        "value": 5.8,
+        "normalRange": [4.5, 5.5],
+        "aiConfidence": 0.89,
+        "status": "resolved",
+        "resolvedAt": "2026-04-24T07:45:00+09:00",
+        "action": "고춧가루 투입량 조정"
+      },
+      {
+        "id": "ANO-2026-0424-002",
+        "timestamp": "2026-04-24T08:35:00+09:00",
+        "sensor": "TEMP-003",
+        "location": "숙성실 3구역",
+        "type": "온도 이상",
+        "severity": "danger",
+        "value": 8.2,
+        "normalRange": [2, 7],
+        "aiConfidence": 0.94,
+        "status": "active",
+        "resolvedAt": null,
+        "action": null
+      },
+      {
+        "id": "ANO-2026-0424-003",
+        "timestamp": "2026-04-24T08:55:00+09:00",
+        "sensor": "PH-007",
+        "location": "혼합공정",
+        "type": "pH 이상",
+        "severity": "danger",
+        "value": 4.1,
+        "normalRange": [4.5, 5.5],
+        "aiConfidence": 0.87,
+        "status": "active",
+        "resolvedAt": null,
+        "action": null
+      }
+    ]
+  },
+  "anomalyHeatmap": {
+    "description": "이상 유형 히트맵 — 시간대 x 설비",
+    "timeSlots": ["06-08시", "08-10시", "10-12시", "12-14시", "14-16시"],
+    "equipment": ["세척기", "절임조", "혼합기", "포장기", "숙성실"],
+    "data": [
+      [0, 1, 0, 0, 0],
+      [0, 0, 0, 1, 2],
+      [0, 0, 1, 0, 0],
+      [0, 1, 0, 0, 0],
+      [0, 0, 0, 0, 0]
+    ],
+    "colorScale": {
+      "0": "#f8fafc",
+      "1": "#fef9c3",
+      "2": "#fde68a",
+      "3+": "#fca5a5"
+    }
+  },
+  "predictionGauge": {
+    "description": "AI 예측 신뢰도 게이지",
+    "sensors": [
+      { "sensorId": "TEMP-003", "location": "숙성실 3구역", "confidence": 0.94, "prediction": "이상 지속 예상", "nextAlert": "30분 내" },
+      { "sensorId": "PH-007", "location": "혼합공정", "confidence": 0.87, "prediction": "정상 복귀 가능", "nextAlert": "조치 후 확인" }
+    ]
+  }
+}

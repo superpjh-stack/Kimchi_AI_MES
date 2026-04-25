@@ -1,0 +1,111 @@
+{
+  "inventoryGauges": {
+    "description": "재고 수준 게이지 — 안전재고/현재재고/최대재고",
+    "dataSource": "PostgreSQL inventory_levels, 실시간",
+    "materials": [
+      {
+        "id": "MAT-001",
+        "name": "배추",
+        "unit": "kg",
+        "current": 1200,
+        "safetyStock": 800,
+        "maxStock": 5000,
+        "reorderPoint": 1200,
+        "status": "danger",
+        "gaugePct": 24,
+        "safetyPct": 16,
+        "reorderPct": 24
+      },
+      {
+        "id": "MAT-002",
+        "name": "고춧가루",
+        "unit": "kg",
+        "current": 180,
+        "safetyStock": 100,
+        "maxStock": 500,
+        "reorderPoint": 150,
+        "status": "warning",
+        "gaugePct": 36,
+        "safetyPct": 20,
+        "reorderPct": 30
+      },
+      {
+        "id": "MAT-003",
+        "name": "마늘",
+        "unit": "kg",
+        "current": 96,
+        "safetyStock": 60,
+        "maxStock": 300,
+        "reorderPoint": 80,
+        "status": "warning",
+        "gaugePct": 32,
+        "safetyPct": 20,
+        "reorderPct": 27
+      },
+      {
+        "id": "MAT-004",
+        "name": "소금",
+        "unit": "kg",
+        "current": 440,
+        "safetyStock": 200,
+        "maxStock": 1000,
+        "reorderPoint": 250,
+        "status": "normal",
+        "gaugePct": 44,
+        "safetyPct": 20,
+        "reorderPct": 25
+      }
+    ]
+  },
+  "deplecionForecast": {
+    "description": "원자재 소진 예측 — 7일 예측 라인 차트",
+    "dataSource": "PostgreSQL + AI 소비 예측 서비스",
+    "forecastDays": 7,
+    "materials": [
+      {
+        "name": "배추",
+        "forecastData": [
+          { "date": "04-24", "stock": 1200, "safetyStock": 800 },
+          { "date": "04-25", "stock": 800, "safetyStock": 800 },
+          { "date": "04-26", "stock": 400, "safetyStock": 800 },
+          { "date": "04-27", "stock": 0, "safetyStock": 800 },
+          { "date": "04-28", "stock": 0, "safetyStock": 800 },
+          { "date": "04-29", "stock": 0, "safetyStock": 800 },
+          { "date": "04-30", "stock": 0, "safetyStock": 800 }
+        ],
+        "depletionDate": "2026-04-27",
+        "daysLeft": 3,
+        "urgency": "danger"
+      },
+      {
+        "name": "고춧가루",
+        "forecastData": [
+          { "date": "04-24", "stock": 180, "safetyStock": 100 },
+          { "date": "04-25", "stock": 165, "safetyStock": 100 },
+          { "date": "04-26", "stock": 150, "safetyStock": 100 },
+          { "date": "04-27", "stock": 135, "safetyStock": 100 },
+          { "date": "04-28", "stock": 120, "safetyStock": 100 },
+          { "date": "04-29", "stock": 105, "safetyStock": 100 },
+          { "date": "04-30", "stock": 90, "safetyStock": 100 }
+        ],
+        "depletionDate": "2026-05-06",
+        "daysLeft": 12,
+        "urgency": "normal"
+      }
+    ]
+  },
+  "inOutFlow": {
+    "description": "입고/출고 흐름 — 주간 스택 바 차트",
+    "dataSource": "PostgreSQL inventory_transactions",
+    "weeklyData": [
+      { "date": "04-18", "incoming": 2000, "outgoing": 1800, "net": 200 },
+      { "date": "04-19", "incoming": 0, "outgoing": 1750, "net": -1750 },
+      { "date": "04-20", "incoming": 3000, "outgoing": 1900, "net": 1100 },
+      { "date": "04-21", "incoming": 0, "outgoing": 1850, "net": -1850 },
+      { "date": "04-22", "incoming": 1500, "outgoing": 1800, "net": -300 },
+      { "date": "04-23", "incoming": 2500, "outgoing": 1750, "net": 750 },
+      { "date": "04-24", "incoming": 0, "outgoing": 1200, "net": -1200 }
+    ],
+    "unit": "kg"
+  }
+}

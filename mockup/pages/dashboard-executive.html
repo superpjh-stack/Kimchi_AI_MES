@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>경영진 대시보드 — 꽃순이김치 AI MES</title>
+  <link rel="stylesheet" href="../styles/charts.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    .dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 32px;
+    }
+    .dashboard-title {
+      font-size: 28px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .dashboard-subtitle {
+      font-size: 14px;
+      color: #64748b;
+      margin-top: 4px;
+    }
+    .datetime-display {
+      text-align: right;
+      font-size: 14px;
+      color: #64748b;
+    }
+    .datetime-display .time {
+      font-size: 24px;
+      font-weight: 700;
+      color: #1e293b;
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <span class="logo">꽃순이김치 AI MES</span>
+    <div class="status-badge">
+      <div class="pulse-dot"></div>
+      <span>실시간 연결 중 · 데이터 기준: <span id="lastUpdate">2026-04-24 09:05:32</span></span>
+    </div>
+    <span>공장장 박순례</span>
+  </div>
+
+  <div class="page-content">
+
+    <!-- Dashboard Header -->
+    <div class="dashboard-header">
+      <div>
+        <div class="dashboard-title">경영진 대시보드</div>
+        <div class="dashboard-subtitle">평창꽃순이김치 스마트팩토리 · 오늘 2026-04-24 (목)</div>
+      </div>
+      <div class="datetime-display">
+        <div class="time" id="currentTime">09:05</div>
+        <div>실시간 갱신 중</div>
+      </div>
+    </div>
+
+    <!-- ===== KPI Cards ===== -->
+    <div style="font-size:18px; font-weight:700; color:#1e293b; margin-bottom:16px;">
+      핵심 성과 지표 (KPI)
+      <span style="font-size:12px; background:#dbeafe; color:#1d4ed8; padding:2px 10px; border-radius:999px; margin-left:8px;">오늘 기준</span>
+    </div>
+
+    <div class="kpi-grid">
+
+      <!-- Card 1: 생산량 -->
+      <div class="kpi-card status-normal">
+        <div class="kpi-status-bar"></div>
+        <div class="kpi-label">오늘 생산량</div>
+        <div class="kpi-value">2,840 <span class="kpi-unit">kg</span></div>
+        <div class="progress-bar-wrapper">
+          <div class="progress-bar-label">
+            <span>목표 달성률</span>
+            <span style="font-weight:700; color:#16a34a;">94.7%</span>
+          </div>
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill normal" style="width:94.7%"></div>
+          </div>
+          <div class="progress-bar-label" style="margin-top:4px; color:#64748b;">
+            <span>실적 2,840kg</span><span>목표 3,000kg</span>
+          </div>
+        </div>
+        <div class="kpi-trend up">
+          ▲ 어제 대비 +190kg
+        </div>
+        <!-- Inline SVG Sparkline -->
+        <div class="kpi-sparkline">
+          <svg width="100%" height="40" viewBox="0 0 200 40">
+            <polyline points="10,32 38,28 66,18 94,12 122,10 150,7 178,4" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="178" cy="4" r="4" fill="#22c55e"/>
+          </svg>
+        </div>
+        <div style="font-size:11px; color:#94a3b8; margin-top:4px;">갱신: 5분 · 출처: PostgreSQL production_records</div>
+      </div>
+
+      <!-- Card 2: 불량률 -->
+      <div class="kpi-card status-normal">
+        <div class="kpi-status-bar"></div>
+        <div class="kpi-label">불량률 (7일 트렌드)</div>
+        <div class="kpi-value">1.8 <span class="kpi-unit">%</span></div>
+        <div style="font-size:13px; color:#64748b; margin-top:8px;">목표 ≤ 2.0% · 전일 2.3%</div>
+        <div class="kpi-trend down-good">▼ 개선 추세 (전일 대비 -0.5%p)</div>
+        <!-- 7일 추이 Mini Bar -->
+        <div class="kpi-sparkline">
+          <svg width="100%" height="44" viewBox="0 0 200 44">
+            <!-- Y baseline -->
+            <line x1="0" y1="36" x2="200" y2="36" stroke="#e2e8f0" stroke-width="1"/>
+            <!-- Target line at 2% -->
+            <line x1="0" y1="20" x2="200" y2="20" stroke="#fca5a5" stroke-width="1" stroke-dasharray="4,3"/>
+            <!-- Bars -->
+            <rect x="2"  y="14" width="22" height="22" rx="3" fill="#f59e0b"/>
+            <rect x="30" y="8"  width="22" height="28" rx="3" fill="#f59e0b"/>
+            <rect x="58" y="18" width="22" height="18" rx="3" fill="#f59e0b"/>
+            <rect x="86" y="2"  width="22" height="34" rx="3" fill="#ef4444"/>
+            <rect x="114" y="12" width="22" height="24" rx="3" fill="#f59e0b"/>
+            <rect x="142" y="16" width="22" height="20" rx="3" fill="#22c55e"/>
+            <rect x="170" y="20" width="22" height="16" rx="3" fill="#22c55e"/>
+            <text x="4" y="43" font-size="9" fill="#94a3b8">4/18</text>
+            <text x="172" y="43" font-size="9" fill="#94a3b8">오늘</text>
+          </svg>
+        </div>
+        <div style="font-size:11px; color:#94a3b8; margin-top:4px;">갱신: 배치 완료 시 · 출처: PostgreSQL quality_inspections</div>
+      </div>
+
+      <!-- Card 3: 재고 소진 예상일 -->
+      <div class="kpi-card status-danger">
+        <div class="kpi-status-bar"></div>
+        <div class="kpi-label">재고 소진 예상일 <span style="color:#dc2626;">주의</span></div>
+        <div class="kpi-value" style="font-size:22px; margin-bottom:4px;">배추 <span class="kpi-unit">3일 후 소진</span></div>
+        <ul class="inventory-list">
+          <li>
+            <span>배추</span>
+            <span class="inv-days danger">D-3</span>
+          </li>
+          <li>
+            <span>마늘</span>
+            <span class="inv-days warning">D-8</span>
+          </li>
+          <li>
+            <span>고춧가루</span>
+            <span class="inv-days normal">D-12</span>
+          </li>
+          <li>
+            <span>소금</span>
+            <span class="inv-days normal">D-22</span>
+          </li>
+        </ul>
+        <div style="font-size:11px; color:#94a3b8; margin-top:8px;">갱신: 실시간 (출고 이벤트) · 출처: PostgreSQL inventory_levels</div>
+      </div>
+
+      <!-- Card 4: AI 이상감지 -->
+      <div class="kpi-card status-warning">
+        <div class="kpi-status-bar"></div>
+        <div class="kpi-label">AI 이상감지 현황</div>
+        <div class="kpi-value" style="font-size:22px;">
+          <span style="color:#d97706;">2건</span>
+          <span class="kpi-unit">활성 알림</span>
+        </div>
+        <div style="font-size:13px; color:#64748b; margin-top:4px;">전체 센서 24개 · 정상 22 · 이상 2</div>
+        <!-- Sensor Status Visual -->
+        <div style="display:flex; gap:3px; flex-wrap:wrap; margin-top:10px;">
+          <!-- 22 green dots + 2 red dots -->
+          <script>
+            document.write(Array(22).fill('<span style="width:14px;height:14px;border-radius:50%;background:#22c55e;display:inline-block;"></span>').join(''));
+            document.write(Array(2).fill('<span style="width:14px;height:14px;border-radius:50%;background:#ef4444;display:inline-block;animation:pulse 1s infinite;"></span>').join(''));
+          </script>
+        </div>
+        <ul class="alert-list" style="margin-top:10px;">
+          <li>
+            <div class="alert-icon">!</div>
+            <div>
+              <div style="font-weight:600;">숙성실 3구역 온도</div>
+              <div style="color:#64748b; font-size:12px;">TEMP-003 · 8.2°C (정상 2-7°C) · 신뢰도 94%</div>
+            </div>
+          </li>
+          <li>
+            <div class="alert-icon">!</div>
+            <div>
+              <div style="font-weight:600;">혼합공정 pH</div>
+              <div style="color:#64748b; font-size:12px;">PH-007 · pH 4.1 (정상 4.5-5.5) · 신뢰도 87%</div>
+            </div>
+          </li>
+        </ul>
+        <div style="font-size:11px; color:#94a3b8; margin-top:8px;">갱신: 실시간 (WebSocket) · 출처: InfluxDB sensor_anomalies</div>
+      </div>
+
+    </div><!-- /.kpi-grid -->
+
+    <!-- ===== Production Charts ===== -->
+    <div style="font-size:18px; font-weight:700; color:#1e293b; margin-bottom:16px;">
+      생산 현황 실시간 차트
+    </div>
+
+    <div class="charts-grid" style="margin-bottom:32px;">
+      <!-- 시간대별 생산량 라인 차트 -->
+      <div class="chart-card">
+        <div class="chart-card-header">
+          <div>
+            <div class="chart-card-title">시간대별 생산량 (목표 vs 실적)</div>
+            <div class="chart-card-subtitle">단위: kg · 오전 6시 ~ 현재</div>
+          </div>
+          <div class="chart-card-meta">
+            <div>갱신: 1시간</div>
+            <div style="margin-top:4px;"><span style="background:#dbeafe; color:#1d4ed8; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:600;">Recharts: ComposedChart</span></div>
+          </div>
+        </div>
+        <div class="chart-area">
+          <canvas id="productionLineChart" height="200"></canvas>
+        </div>
+        <div class="chart-legend">
+          <div class="legend-item">
+            <div class="legend-line" style="background:#94a3b8; border-top:2px dashed #94a3b8; background:none; border-bottom:none; border-left:none; border-right:none; width:20px;"></div>
+            <span>목표</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-line" style="background:#3b82f6;"></div>
+            <span>실적</span>
+          </div>
+          <div class="legend-item" style="font-size:11px; color:#94a3b8; margin-left:auto;">※ 12시 점심시간 제외</div>
+        </div>
+      </div>
+
+      <!-- 공정별 가동률 바 차트 -->
+      <div class="chart-card">
+        <div class="chart-card-header">
+          <div>
+            <div class="chart-card-title">공정별 가동률</div>
+            <div class="chart-card-subtitle">목표선 85% 기준</div>
+          </div>
+          <div class="chart-card-meta">
+            <div>갱신: 실시간</div>
+            <div style="margin-top:4px;"><span style="background:#dbeafe; color:#1d4ed8; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:600;">Recharts: BarChart</span></div>
+          </div>
+        </div>
+        <div class="chart-area">
+          <canvas id="processBarChart" height="200"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- 불량 유형별 파이 차트 -->
+    <div style="display:grid; grid-template-columns:1fr 2fr; gap:16px; margin-bottom:32px;">
+      <div class="chart-card">
+        <div class="chart-card-header">
+          <div>
+            <div class="chart-card-title">불량 유형별 현황</div>
+            <div class="chart-card-subtitle">오늘 총 34건</div>
+          </div>
+          <div style="font-size:11px; color:#94a3b8;">
+            <div>갱신: 배치 단위</div>
+            <div style="margin-top:4px;"><span style="background:#dbeafe; color:#1d4ed8; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:600;">Recharts: PieChart</span></div>
+          </div>
+        </div>
+        <div class="chart-area" style="display:flex; justify-content:center;">
+          <canvas id="defectPieChart" width="200" height="200"></canvas>
+        </div>
+        <div style="margin-top:12px;">
+          <div style="display:flex; align-items:center; gap:8px; font-size:13px; margin-bottom:6px;"><span style="width:12px;height:12px;border-radius:50%;background:#ef4444;display:inline-block;"></span> 중량 미달 35.3%</div>
+          <div style="display:flex; align-items:center; gap:8px; font-size:13px; margin-bottom:6px;"><span style="width:12px;height:12px;border-radius:50%;background:#f97316;display:inline-block;"></span> 포장 불량 23.5%</div>
+          <div style="display:flex; align-items:center; gap:8px; font-size:13px; margin-bottom:6px;"><span style="width:12px;height:12px;border-radius:50%;background:#eab308;display:inline-block;"></span> 이물 혼입 17.6%</div>
+          <div style="display:flex; align-items:center; gap:8px; font-size:13px; margin-bottom:6px;"><span style="width:12px;height:12px;border-radius:50%;background:#8b5cf6;display:inline-block;"></span> pH 기준 초과 14.7%</div>
+          <div style="display:flex; align-items:center; gap:8px; font-size:13px;"><span style="width:12px;height:12px;border-radius:50%;background:#94a3b8;display:inline-block;"></span> 기타 8.8%</div>
+        </div>
+      </div>
+
+      <!-- 품질 트렌드 미리보기 -->
+      <div class="chart-card">
+        <div class="chart-card-header">
+          <div>
+            <div class="chart-card-title">품질 지표 트렌드 (7일)</div>
+            <div class="chart-card-subtitle">pH · 염도 · 식감점수</div>
+          </div>
+          <div style="font-size:11px; color:#94a3b8;">
+            <div>갱신: 배치 완료 시</div>
+            <div style="margin-top:4px;"><span style="background:#dbeafe; color:#1d4ed8; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:600;">Recharts: LineChart</span></div>
+          </div>
+        </div>
+        <div class="chart-area">
+          <canvas id="qualityTrendChart" height="200"></canvas>
+        </div>
+        <div class="chart-legend">
+          <div class="legend-item"><div class="legend-dot" style="background:#3b82f6;"></div><span>pH (기준 4.5-5.5)</span></div>
+          <div class="legend-item"><div class="legend-dot" style="background:#22c55e;"></div><span>염도% (기준 1.5-2.5)</span></div>
+          <div class="legend-item"><div class="legend-dot" style="background:#f59e0b;"></div><span>식감 (기준 70+)</span></div>
+        </div>
+        <!-- Today's anomaly note -->
+        <div style="background:#fef2f2; border-radius:8px; padding:10px 14px; margin-top:12px; font-size:13px; color:#dc2626;">
+          오늘 pH 4.1 측정 — 기준치(4.5) 미달. AI 이상감지 알림 발생 중.
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Inventory Section ===== -->
+    <div style="font-size:18px; font-weight:700; color:#1e293b; margin-bottom:16px;">
+      재고 현황
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:32px;">
+      <!-- Inventory Gauges -->
+      <div class="chart-card">
+        <div class="chart-card-header">
+          <div>
+            <div class="chart-card-title">원자재 재고 수준</div>
+            <div class="chart-card-subtitle">안전재고 / 현재 / 최대</div>
+          </div>
+          <div style="font-size:11px; color:#94a3b8;">갱신: 실시간</div>
+        </div>
+        <!-- 배추 -->
+        <div style="margin-bottom:16px;">
+          <div class="inv-gauge-label-row">
+            <span style="font-weight:600; font-size:14px;">배추</span>
+            <span style="font-weight:700; color:#dc2626;">1,200kg / 5,000kg</span>
+          </div>
+          <div class="inv-gauge-bar">
+            <div class="inv-gauge-fill" style="width:24%; background:#ef4444;"></div>
+            <div class="inv-gauge-safety-marker" style="left:16%;"></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:11px; color:#94a3b8;">
+            <span>0</span>
+            <span style="color:#dc2626;">안전재고 800kg</span>
+            <span>최대 5,000kg</span>
+          </div>
+        </div>
+        <!-- 고춧가루 -->
+        <div style="margin-bottom:16px;">
+          <div class="inv-gauge-label-row">
+            <span style="font-weight:600; font-size:14px;">고춧가루</span>
+            <span style="font-weight:700; color:#d97706;">180kg / 500kg</span>
+          </div>
+          <div class="inv-gauge-bar">
+            <div class="inv-gauge-fill" style="width:36%; background:#f59e0b;"></div>
+            <div class="inv-gauge-safety-marker" style="left:20%;"></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:11px; color:#94a3b8;">
+            <span>0</span><span style="color:#dc2626;">안전재고 100kg</span><span>최대 500kg</span>
+          </div>
+        </div>
+        <!-- 마늘 -->
+        <div style="margin-bottom:16px;">
+          <div class="inv-gauge-label-row">
+            <span style="font-weight:600; font-size:14px;">마늘</span>
+            <span style="font-weight:700; color:#d97706;">96kg / 300kg</span>
+          </div>
+          <div class="inv-gauge-bar">
+            <div class="inv-gauge-fill" style="width:32%; background:#f59e0b;"></div>
+            <div class="inv-gauge-safety-marker" style="left:20%;"></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:11px; color:#94a3b8;">
+            <span>0</span><span style="color:#dc2626;">안전재고 60kg</span><span>최대 300kg</span>
+          </div>
+        </div>
+        <!-- 소금 -->
+        <div>
+          <div class="inv-gauge-label-row">
+            <span style="font-weight:600; font-size:14px;">소금</span>
+            <span style="font-weight:700; color:#16a34a;">440kg / 1,000kg</span>
+          </div>
+          <div class="inv-gauge-bar">
+            <div class="inv-gauge-fill" style="width:44%; background:#22c55e;"></div>
+            <div class="inv-gauge-safety-marker" style="left:20%;"></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:11px; color:#94a3b8;">
+            <span>0</span><span style="color:#dc2626;">안전재고 200kg</span><span>최대 1,000kg</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 입고/출고 흐름 차트 -->
+      <div class="chart-card">
+        <div class="chart-card-header">
+          <div>
+            <div class="chart-card-title">입고 / 출고 흐름 (주간)</div>
+            <div class="chart-card-subtitle">단위: kg · 전체 원자재 합산</div>
+          </div>
+          <div style="font-size:11px; color:#94a3b8;">
+            <div>갱신: 거래 발생 시</div>
+            <div style="margin-top:4px;"><span style="background:#dbeafe; color:#1d4ed8; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:600;">Recharts: BarChart (stacked)</span></div>
+          </div>
+        </div>
+        <div class="chart-area">
+          <canvas id="inventoryFlowChart" height="220"></canvas>
+        </div>
+        <div class="chart-legend">
+          <div class="legend-item"><div class="legend-dot" style="background:#3b82f6;"></div><span>입고</span></div>
+          <div class="legend-item"><div class="legend-dot" style="background:#f97316;"></div><span>출고</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /.page-content -->
+</div><!-- /.page-wrapper -->
+
+<script>
+  // ===== Clock Update =====
+  function updateClock() {
+    const now = new Date();
+    const h = String(now.getHours()).padStart(2,'0');
+    const m = String(now.getMinutes()).padStart(2,'0');
+    document.getElementById('currentTime').textContent = h + ':' + m;
+  }
+  updateClock();
+  setInterval(updateClock, 60000);
+
+  // Chart.js 공통 폰트 설정
+  Chart.defaults.font.family = "'Pretendard','Noto Sans KR', sans-serif";
+  Chart.defaults.font.size = 12;
+
+  // ===== 1. 시간대별 생산량 라인 차트 =====
+  const productionCtx = document.getElementById('productionLineChart').getContext('2d');
+  new Chart(productionCtx, {
+    type: 'line',
+    data: {
+      labels: ['06:00','07:00','08:00','09:00','10:00','11:00','12:00','13:00','14:00'],
+      datasets: [
+        {
+          label: '목표',
+          data: [300, 600, 900, 1200, 1500, 1800, 1950, 2250, 2550],
+          borderColor: '#94a3b8',
+          borderDash: [6, 4],
+          borderWidth: 2,
+          pointRadius: 0,
+          fill: false,
+          tension: 0
+        },
+        {
+          label: '실적',
+          data: [280, 595, 893, 1205, 1510, 1800, 1800, 2120, 2460],
+          borderColor: '#3b82f6',
+          backgroundColor: 'rgba(59,130,246,0.08)',
+          borderWidth: 2.5,
+          pointRadius: 4,
+          pointBackgroundColor: '#3b82f6',
+          fill: true,
+          tension: 0.3
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: ctx => ctx.dataset.label + ': ' + ctx.parsed.y.toLocaleString() + 'kg'
+          }
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: false,
+          min: 0,
+          title: { display: true, text: '누적 생산량 (kg)', font: { size: 11 }, color: '#94a3b8' },
+          grid: { color: '#f1f5f9' }
+        },
+        x: {
+          grid: { display: false }
+        }
+      }
+    }
+  });
+
+  // ===== 2. 공정별 가동률 수평 바 차트 =====
+  const processCtx = document.getElementById('processBarChart').getContext('2d');
+  new Chart(processCtx, {
+    type: 'bar',
+    data: {
+      labels: ['세척','절임','양념혼합','포장','숙성','검수'],
+      datasets: [{
+        label: '가동률',
+        data: [88, 92, 76, 95, 65, 82],
+        backgroundColor: [
+          '#3b82f6','#3b82f6','#f59e0b','#3b82f6','#ef4444','#3b82f6'
+        ],
+        borderRadius: 6,
+        barThickness: 20
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: { label: ctx => ctx.parsed.x + '%' }
+        },
+        annotation: {}
+      },
+      scales: {
+        x: {
+          min: 0, max: 100,
+          title: { display: true, text: '가동률 (%)', font: { size: 11 }, color: '#94a3b8' },
+          grid: { color: '#f1f5f9' }
+        },
+        y: { grid: { display: false } }
+      }
+    },
+    plugins: [{
+      id: 'targetLine',
+      afterDraw(chart) {
+        const ctx = chart.ctx;
+        const xAxis = chart.scales.x;
+        const yAxis = chart.scales.y;
+        const xPos = xAxis.getPixelForValue(85);
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(xPos, yAxis.top);
+        ctx.lineTo(xPos, yAxis.bottom);
+        ctx.strokeStyle = '#dc2626';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([6, 4]);
+        ctx.stroke();
+        ctx.fillStyle = '#dc2626';
+        ctx.font = '11px Pretendard';
+        ctx.fillText('목표 85%', xPos + 4, yAxis.top + 14);
+        ctx.restore();
+      }
+    }]
+  });
+
+  // ===== 3. 불량 유형 파이 차트 =====
+  const defectCtx = document.getElementById('defectPieChart').getContext('2d');
+  new Chart(defectCtx, {
+    type: 'doughnut',
+    data: {
+      labels: ['중량 미달','포장 불량','이물 혼입','pH 초과','기타'],
+      datasets: [{
+        data: [35.3, 23.5, 17.6, 14.7, 8.8],
+        backgroundColor: ['#ef4444','#f97316','#eab308','#8b5cf6','#94a3b8'],
+        borderWidth: 2,
+        borderColor: '#ffffff'
+      }]
+    },
+    options: {
+      responsive: false,
+      cutout: '55%',
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: { label: ctx => ctx.label + ': ' + ctx.parsed + '%' }
+        }
+      }
+    }
+  });
+
+  // ===== 4. 품질 트렌드 차트 =====
+  const qualityCtx = document.getElementById('qualityTrendChart').getContext('2d');
+  new Chart(qualityCtx, {
+    type: 'line',
+    data: {
+      labels: ['4/18','4/19','4/20','4/21','4/22','4/23','4/24'],
+      datasets: [
+        {
+          label: 'pH',
+          data: [4.8, 4.9, 5.1, 4.7, 4.9, 5.0, 4.1],
+          borderColor: '#3b82f6',
+          backgroundColor: 'rgba(59,130,246,0.05)',
+          borderWidth: 2,
+          pointRadius: 4,
+          pointBackgroundColor: [
+            '#3b82f6','#3b82f6','#3b82f6','#3b82f6','#3b82f6','#3b82f6','#ef4444'
+          ],
+          tension: 0.3
+        },
+        {
+          label: '염도(%)',
+          data: [2.1, 2.0, 2.3, 1.9, 2.1, 2.2, 2.0],
+          borderColor: '#22c55e',
+          borderWidth: 2,
+          pointRadius: 4,
+          pointBackgroundColor: '#22c55e',
+          tension: 0.3
+        },
+        {
+          label: '식감(점)',
+          data: [7.8, 8.2, 7.5, 8.5, 8.0, 8.3, 8.1],
+          borderColor: '#f59e0b',
+          borderWidth: 2,
+          pointRadius: 4,
+          pointBackgroundColor: '#f59e0b',
+          tension: 0.3,
+          yAxisID: 'y2'
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { display: false },
+        tooltip: { mode: 'index', intersect: false }
+      },
+      scales: {
+        y: {
+          min: 3.5, max: 6.0,
+          title: { display: true, text: 'pH / 염도(%)', font: { size: 10 }, color: '#94a3b8' },
+          grid: { color: '#f1f5f9' }
+        },
+        y2: {
+          position: 'right',
+          min: 0, max: 10,
+          title: { display: true, text: '식감(점)', font: { size: 10 }, color: '#94a3b8' },
+          grid: { display: false }
+        },
+        x: { grid: { display: false } }
+      }
+    }
+  });
+
+  // ===== 5. 입고/출고 흐름 차트 =====
+  const invFlowCtx = document.getElementById('inventoryFlowChart').getContext('2d');
+  new Chart(invFlowCtx, {
+    type: 'bar',
+    data: {
+      labels: ['4/18','4/19','4/20','4/21','4/22','4/23','4/24'],
+      datasets: [
+        {
+          label: '입고',
+          data: [2000, 0, 3000, 0, 1500, 2500, 0],
+          backgroundColor: '#3b82f6',
+          borderRadius: 4,
+          barThickness: 24
+        },
+        {
+          label: '출고',
+          data: [-1800, -1750, -1900, -1850, -1800, -1750, -1200],
+          backgroundColor: '#f97316',
+          borderRadius: 4,
+          barThickness: 24
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: ctx => ctx.dataset.label + ': ' + Math.abs(ctx.parsed.y).toLocaleString() + 'kg'
+          }
+        }
+      },
+      scales: {
+        y: {
+          title: { display: true, text: 'kg', font: { size: 11 }, color: '#94a3b8' },
+          grid: { color: '#f1f5f9' },
+          ticks: {
+            callback: val => Math.abs(val).toLocaleString()
+          }
+        },
+        x: { grid: { display: false } }
+      }
+    }
+  });
+</script>
+</body>
+</html>

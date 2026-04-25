@@ -1,0 +1,59 @@
+{
+  "qualityTrend": {
+    "description": "pH/염도/식감 트렌드 — 라인 차트, 7일 추이",
+    "dataSource": "PostgreSQL quality_inspections",
+    "refreshInterval": "배치 검사 완료 시",
+    "data": [
+      { "date": "04-18", "ph": 4.8, "salinity": 2.1, "texture": 78, "lotId": "LOT-240418" },
+      { "date": "04-19", "ph": 4.9, "salinity": 2.0, "texture": 82, "lotId": "LOT-240419" },
+      { "date": "04-20", "ph": 5.1, "salinity": 2.3, "texture": 75, "lotId": "LOT-240420" },
+      { "date": "04-21", "ph": 4.7, "salinity": 1.9, "texture": 85, "lotId": "LOT-240421" },
+      { "date": "04-22", "ph": 4.9, "salinity": 2.1, "texture": 80, "lotId": "LOT-240422" },
+      { "date": "04-23", "ph": 5.0, "salinity": 2.2, "texture": 83, "lotId": "LOT-240423" },
+      { "date": "04-24", "ph": 4.1, "salinity": 2.0, "texture": 81, "lotId": "LOT-240424" }
+    ],
+    "specs": {
+      "ph": { "min": 4.5, "max": 5.5, "unit": "" },
+      "salinity": { "min": 1.5, "max": 2.5, "unit": "%" },
+      "texture": { "min": 70, "max": 100, "unit": "점" }
+    }
+  },
+  "lotBoxplot": {
+    "description": "로트별 품질 분포 — 박스플롯",
+    "dataSource": "PostgreSQL quality_samples",
+    "lots": [
+      {
+        "lotId": "LOT-240422",
+        "ph": { "min": 4.6, "q1": 4.75, "median": 4.85, "q3": 4.95, "max": 5.1, "outliers": [] }
+      },
+      {
+        "lotId": "LOT-240423",
+        "ph": { "min": 4.7, "q1": 4.85, "median": 4.95, "q3": 5.05, "max": 5.2, "outliers": [] }
+      },
+      {
+        "lotId": "LOT-240424",
+        "ph": { "min": 3.9, "q1": 4.05, "median": 4.15, "q3": 4.25, "max": 4.5, "outliers": [3.9] }
+      }
+    ],
+    "specLine": { "min": 4.5, "max": 5.5 }
+  },
+  "passRate": {
+    "description": "합격률 주간/월간 추이 — 바 + 라인 혼합 차트",
+    "weekly": [
+      { "week": "4/7주", "passed": 142, "total": 150, "rate": 94.7 },
+      { "week": "4/14주", "passed": 138, "total": 145, "rate": 95.2 },
+      { "week": "4/21주", "passed": 95, "total": 102, "rate": 93.1 }
+    ],
+    "monthly": [
+      { "month": "2월", "rate": 94.2 },
+      { "month": "3월", "rate": 95.8 },
+      { "month": "4월 (현재)", "rate": 93.8 }
+    ],
+    "target": 95.0,
+    "colorLogic": {
+      "normal": { "threshold": ">=95%", "color": "#22c55e" },
+      "warning": { "threshold": ">=90% && <95%", "color": "#f59e0b" },
+      "danger": { "threshold": "<90%", "color": "#ef4444" }
+    }
+  }
+}

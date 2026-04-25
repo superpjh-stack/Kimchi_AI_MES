@@ -1,0 +1,42 @@
+{
+  "currentLot": {
+    "lotId": "LOT-2026-0424-003",
+    "product": "포기김치 1kg",
+    "productionDate": "2026-04-24",
+    "inspector": "박품질",
+    "quantityKg": 3520,
+    "sampleCount": 5,
+    "status": "in_progress"
+  },
+  "measurements": {
+    "ph":         { "value": 3.82, "min": 3.5, "max": 4.0,  "unit": "pH",   "status": "pass" },
+    "salinity":   { "value": 2.18, "min": 1.8, "max": 2.2,  "unit": "%",    "status": "warn" },
+    "moisture":   { "value": 92.1, "min": 88,  "max": 94,   "unit": "%",    "status": "pass" },
+    "acidity":    { "value": 0.52, "min": 0.3, "max": 0.8,  "unit": "%",    "status": "pass" }
+  },
+  "sensoryEval": {
+    "appearance": { "score": 18, "maxScore": 20 },
+    "aroma":      { "score": 17, "maxScore": 20 },
+    "texture":    { "score": 26, "maxScore": 30 },
+    "taste":      { "score": 26, "maxScore": 30 },
+    "total":      87,
+    "threshold":  75,
+    "status": "pass"
+  },
+  "microbial": {
+    "coliform":    "negative",
+    "salmonella":  "negative",
+    "totalBacteria": { "value": 2400, "unit": "CFU/g", "limit": 100000 },
+    "lacticAcid":    { "value": 850000, "unit": "CFU/g" }
+  },
+  "overallResult": "conditional_pass",
+  "remarks": "전반적으로 기준 충족. 염도가 상한에 근접하므로 다음 배치 배합비율 점검 권장.",
+  "lotHistory": [
+    { "lotId": "LOT-2026-0423-005", "date": "2026-04-23", "ph": 3.76, "salinity": 2.01, "sensory": 91, "result": "pass" },
+    { "lotId": "LOT-2026-0423-004", "date": "2026-04-23", "ph": 3.91, "salinity": 1.95, "sensory": 88, "result": "pass" },
+    { "lotId": "LOT-2026-0422-003", "date": "2026-04-22", "ph": 4.21, "salinity": 2.05, "sensory": 79, "result": "fail" },
+    { "lotId": "LOT-2026-0422-002", "date": "2026-04-22", "ph": 3.68, "salinity": 1.98, "sensory": 85, "result": "pass" },
+    { "lotId": "LOT-2026-0421-008", "date": "2026-04-21", "ph": 3.74, "salinity": 2.10, "sensory": 90, "result": "pass" },
+    { "lotId": "LOT-2026-0421-007", "date": "2026-04-21", "ph": 3.81, "salinity": 1.92, "sensory": 93, "result": "pass" }
+  ]
+}

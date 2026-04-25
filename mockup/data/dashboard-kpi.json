@@ -1,0 +1,94 @@
+{
+  "meta": {
+    "generatedAt": "2026-04-24T09:00:00+09:00",
+    "dataSource": {
+      "production": "PostgreSQL → production_records 테이블, 5분 갱신",
+      "quality": "PostgreSQL → quality_inspections 테이블, 배치 단위 갱신",
+      "inventory": "PostgreSQL → inventory_levels 테이블, 실시간 갱신",
+      "aiAnomaly": "InfluxDB → sensor_anomalies 측정값, WebSocket 실시간"
+    }
+  },
+  "kpiCards": {
+    "productionToday": {
+      "label": "오늘 생산량",
+      "value": 2840,
+      "unit": "kg",
+      "target": 3000,
+      "achievementRate": 94.7,
+      "previousDay": 2650,
+      "trend": "up",
+      "colorLogic": {
+        "normal": { "threshold": ">=90%", "color": "#22c55e", "bgColor": "#f0fdf4" },
+        "warning": { "threshold": ">=70% && <90%", "color": "#f59e0b", "bgColor": "#fffbeb" },
+        "danger": { "threshold": "<70%", "color": "#ef4444", "bgColor": "#fef2f2" }
+      },
+      "refreshInterval": "5분",
+      "sparklineData": [2100, 2200, 2400, 2550, 2650, 2700, 2780, 2840]
+    },
+    "defectRate": {
+      "label": "불량률",
+      "value": 1.8,
+      "unit": "%",
+      "target": 2.0,
+      "previousDay": 2.3,
+      "trend": "down",
+      "colorLogic": {
+        "normal": { "threshold": "<=2%", "color": "#22c55e", "bgColor": "#f0fdf4" },
+        "warning": { "threshold": ">2% && <=5%", "color": "#f59e0b", "bgColor": "#fffbeb" },
+        "danger": { "threshold": ">5%", "color": "#ef4444", "bgColor": "#fef2f2" }
+      },
+      "refreshInterval": "배치 완료 시",
+      "sparklineData": [2.5, 2.8, 2.1, 3.2, 2.3, 2.0, 2.2, 1.8],
+      "trendLabel": "7일 추이"
+    },
+    "inventoryDaysLeft": {
+      "label": "재고 소진 예상일",
+      "items": [
+        { "material": "배추", "daysLeft": 3, "currentKg": 1200, "dailyUsageKg": 400 },
+        { "material": "고춧가루", "daysLeft": 12, "currentKg": 180, "dailyUsageKg": 15 },
+        { "material": "마늘", "daysLeft": 8, "currentKg": 96, "dailyUsageKg": 12 },
+        { "material": "소금", "daysLeft": 22, "currentKg": 440, "dailyUsageKg": 20 }
+      ],
+      "criticalItem": "배추",
+      "colorLogic": {
+        "normal": { "threshold": ">7일", "color": "#22c55e", "bgColor": "#f0fdf4" },
+        "warning": { "threshold": "4-7일", "color": "#f59e0b", "bgColor": "#fffbeb" },
+        "danger": { "threshold": "<=3일", "color": "#ef4444", "bgColor": "#fef2f2" }
+      },
+      "refreshInterval": "실시간 (출고 이벤트 트리거)"
+    },
+    "aiAnomalyStatus": {
+      "label": "AI 이상감지",
+      "activeAlerts": 2,
+      "totalSensors": 24,
+      "normalSensors": 22,
+      "alertSensors": 2,
+      "alerts": [
+        {
+          "sensorId": "TEMP-003",
+          "location": "숙성실 3구역",
+          "type": "온도이상",
+          "value": 8.2,
+          "normalRange": [2, 7],
+          "detectedAt": "2026-04-24T08:42:00+09:00",
+          "confidence": 0.94
+        },
+        {
+          "sensorId": "PH-007",
+          "location": "혼합공정",
+          "type": "pH이상",
+          "value": 4.1,
+          "normalRange": [4.5, 5.5],
+          "detectedAt": "2026-04-24T08:55:00+09:00",
+          "confidence": 0.87
+        }
+      ],
+      "colorLogic": {
+        "normal": { "threshold": "활성 알림 0", "color": "#22c55e", "bgColor": "#f0fdf4" },
+        "warning": { "threshold": "활성 알림 1-2", "color": "#f59e0b", "bgColor": "#fffbeb" },
+        "danger": { "threshold": "활성 알림 3+", "color": "#ef4444", "bgColor": "#fef2f2" }
+      },
+      "refreshInterval": "실시간 (WebSocket)"
+    }
+  }
+}

@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>생산 실적 입력 — 꽃순이김치 AI MES</title>
+  <link rel="stylesheet" href="../styles/main.css">
+  <style>
+    .plan-vs-actual {
+      display: grid;
+      grid-template-columns: 160px 1fr 140px 140px 100px 80px;
+      align-items: center;
+      gap: var(--sp-3);
+      padding: var(--sp-3) var(--sp-4);
+      border-radius: var(--radius-md);
+    }
+    .plan-vs-actual.header {
+      background: var(--color-surface-2);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--color-text-muted);
+    }
+    .plan-vs-actual:not(.header):hover { background: var(--color-surface-2); }
+    .plan-vs-actual:not(.header) { border-bottom: 1px solid var(--color-border); }
+    .plan-vs-actual:last-child:not(.header) { border-bottom: none; }
+    @media(max-width:768px) {
+      .plan-vs-actual { grid-template-columns: 1fr 1fr; }
+    }
+
+    .defect-row {
+      display: grid;
+      grid-template-columns: 160px 200px 1fr 80px;
+      align-items: center;
+      gap: var(--sp-3);
+      padding: var(--sp-3) 0;
+      border-bottom: 1px solid var(--color-border);
+      font-size: var(--text-sm);
+    }
+    .defect-row:last-child { border-bottom: none; }
+    .defect-category { font-weight: 600; }
+    .defect-type { color: var(--color-text-secondary); }
+
+    .input-qty {
+      padding: var(--sp-1) var(--sp-2);
+      border: 1px solid var(--color-border-strong);
+      border-radius: var(--radius-sm);
+      font-size: var(--text-sm);
+      width: 90px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .input-qty:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(22,163,74,0.15);
+    }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+
+  <aside class="sidebar">
+    <div class="sidebar-logo">🥬 꽃순이 MES <span class="logo-badge">AI</span></div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">메인</div>
+      <a class="nav-item" href="index.html"><span class="nav-icon">📊</span> 대시보드</a>
+      <div class="nav-section-label">생산관리</div>
+      <a class="nav-item" href="incoming.html"><span class="nav-icon">📦</span> 입고검사</a>
+      <a class="nav-item" href="inventory.html"><span class="nav-icon">🗄️</span> 재고현황 <span class="nav-badge">2</span></a>
+      <a class="nav-item active" href="production.html"><span class="nav-icon">🏭</span> 생산실적</a>
+      <div class="nav-section-label">품질/출하</div>
+      <a class="nav-item" href="quality.html"><span class="nav-icon">🧪</span> 품질검사</a>
+      <a class="nav-item" href="#"><span class="nav-icon">🚚</span> 출하관리</a>
+      <div class="nav-section-label">AI 분석</div>
+      <a class="nav-item" href="ai-monitor.html"><span class="nav-icon">🤖</span> AI 이상감지 <span class="nav-badge">3</span></a>
+      <div class="nav-section-label">설정</div>
+      <a class="nav-item" href="#"><span class="nav-icon">⚙️</span> 마스터데이터</a>
+    </nav>
+    <div class="sidebar-footer">v1.0.0-beta · 평창꽃순이김치</div>
+  </aside>
+
+  <div class="main-content">
+    <header class="top-header">
+      <button class="mobile-hamburger">☰</button>
+      <div>
+        <div class="header-title">생산 실적 입력</div>
+        <div class="breadcrumb">생산관리 › <span>생산실적</span></div>
+      </div>
+      <div style="margin-left:auto; display:flex; align-items:center; gap:var(--sp-4);">
+        <div style="font-size:var(--text-sm); color:var(--color-text-secondary);">
+          생산일자: <strong>2026-04-24 (금)</strong> · 생산계획: <strong style="color:var(--color-primary);">PRD-2026-0424</strong>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-outline btn-sm">계획 변경</button>
+        <button class="btn btn-primary" onclick="window.showToast('실적이 저장되었습니다.')">실적 저장</button>
+        <div class="header-btn has-alert">🔔</div>
+        <div class="user-avatar">김</div>
+      </div>
+    </header>
+
+    <main class="page-body">
+
+      <!-- Top KPI Row -->
+      <div class="bento-grid bento-grid-4 mb-6">
+        <div class="kpi-card green">
+          <div class="kpi-label">오늘 계획 생산량</div>
+          <div class="kpi-value green">10,000<span style="font-size:var(--text-base);font-weight:400;color:var(--color-text-muted);"> kg</span></div>
+          <div class="kpi-sub">포기김치 · 깍두기 합산</div>
+        </div>
+        <div class="kpi-card blue">
+          <div class="kpi-label">현재 실적</div>
+          <div class="kpi-value blue">8,240<span style="font-size:var(--text-base);font-weight:400;color:var(--color-text-muted);"> kg</span></div>
+          <div class="kpi-sub"><span class="kpi-trend up">82.4%</span> 달성</div>
+        </div>
+        <div class="kpi-card red">
+          <div class="kpi-label">불량 발생</div>
+          <div class="kpi-value red">148<span style="font-size:var(--text-base);font-weight:400;color:var(--color-text-muted);"> kg</span></div>
+          <div class="kpi-sub">불량률 1.8% <span class="kpi-trend up" style="background:var(--color-primary-light);color:var(--color-primary);">기준이하</span></div>
+        </div>
+        <div class="kpi-card green">
+          <div class="kpi-label">가동률</div>
+          <div class="kpi-value green">94.2<span style="font-size:var(--text-base);font-weight:400;color:var(--color-text-muted);"> %</span></div>
+          <div class="kpi-sub">비가동 35분 (설비점검)</div>
+        </div>
+      </div>
+
+      <!-- Plan vs Actual Comparison -->
+      <div class="card mb-5">
+        <div class="card-header">
+          <div class="card-title">오늘의 계획 vs 실적 비교</div>
+          <div style="display:flex; align-items:center; gap:var(--sp-3);">
+            <span style="font-size:var(--text-xs); display:flex; align-items:center; gap:4px;"><span style="width:10px;height:10px;background:var(--color-border-strong);border-radius:2px;display:inline-block;"></span>계획</span>
+            <span style="font-size:var(--text-xs); display:flex; align-items:center; gap:4px;"><span style="width:10px;height:10px;background:var(--color-primary);border-radius:2px;display:inline-block;"></span>실적</span>
+          </div>
+        </div>
+        <div class="card-body" style="padding-top: var(--sp-3);">
+
+          <div class="plan-vs-actual header">
+            <div>제품명</div>
+            <div>진행률</div>
+            <div style="text-align:right;">계획(kg)</div>
+            <div style="text-align:right;">실적(kg)</div>
+            <div style="text-align:right;">달성률</div>
+            <div style="text-align:right;">상태</div>
+          </div>
+
+          <div class="plan-vs-actual">
+            <div style="font-size:var(--text-sm); font-weight:600;">포기김치 1kg</div>
+            <div>
+              <div class="progress-bar">
+                <div class="progress-fill green" data-pct="88" style="width:88%"></div>
+              </div>
+            </div>
+            <div style="text-align:right; font-size:var(--text-sm);">4,000</div>
+            <div style="text-align:right; font-size:var(--text-sm); font-weight:700; color:var(--color-primary);">3,520</div>
+            <div style="text-align:right; font-size:var(--text-sm); font-weight:700; color:var(--color-primary);">88.0%</div>
+            <div style="text-align:right;"><span class="badge info">진행중</span></div>
+          </div>
+
+          <div class="plan-vs-actual">
+            <div style="font-size:var(--text-sm); font-weight:600;">포기김치 2kg</div>
+            <div>
+              <div class="progress-bar">
+                <div class="progress-fill green" data-pct="82" style="width:82%"></div>
+              </div>
+            </div>
+            <div style="text-align:right; font-size:var(--text-sm);">3,000</div>
+            <div style="text-align:right; font-size:var(--text-sm); font-weight:700; color:var(--color-primary);">2,460</div>
+            <div style="text-align:right; font-size:var(--text-sm); font-weight:700; color:var(--color-primary);">82.0%</div>
+            <div style="text-align:right;"><span class="badge info">진행중</span></div>
+          </div>
+
+          <div class="plan-vs-actual">
+            <div style="font-size:var(--text-sm); font-weight:600;">깍두기 1kg</div>
+            <div>
+              <div class="progress-bar">
+                <div class="progress-fill green" data-pct="100" style="width:100%"></div>
+              </div>
+            </div>
+            <div style="text-align:right; font-size:var(--text-sm);">2,000</div>
+            <div style="text-align:right; font-size:var(--text-sm); font-weight:700; color:var(--color-primary);">2,000</div>
+            <div style="text-align:right; font-size:var(--text-sm); font-weight:700; color:var(--color-primary);">100.0%</div>
+            <div style="text-align:right;"><span class="badge pass">완료</span></div>
+          </div>
+
+          <div class="plan-vs-actual">
+            <div style="font-size:var(--text-sm); font-weight:600;">열무김치 500g</div>
+            <div>
+              <div class="progress-bar">
+                <div class="progress-fill amber" data-pct="52" style="width:52%"></div>
+              </div>
+            </div>
+            <div style="text-align:right; font-size:var(--text-sm);">1,000</div>
+            <div style="text-align:right; font-size:var(--text-sm); font-weight:700; color:var(--color-warning);">260</div>
+            <div style="text-align:right; font-size:var(--text-sm); font-weight:700; color:var(--color-warning);">26.0%</div>
+            <div style="text-align:right;"><span class="badge cond">지연</span></div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Bottom: Process Input + Defect -->
+      <div class="bento-grid" style="grid-template-columns: 1fr 380px; gap: var(--sp-5);">
+
+        <!-- Process-by-process actual input -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">공정별 실적 입력</div>
+            <div style="font-size:var(--text-xs); color:var(--color-text-muted);">자동저장: 5분마다</div>
+          </div>
+          <div class="card-body">
+
+            <!-- Process: 세척/절임 -->
+            <div style="margin-bottom: var(--sp-5);">
+              <div style="display:flex; align-items:center; gap:var(--sp-3); margin-bottom:var(--sp-3);">
+                <div style="font-size:var(--text-base); font-weight:700;">세척/절임 공정</div>
+                <span class="badge pass">완료</span>
+                <div style="margin-left:auto; font-size:var(--text-xs); color:var(--color-text-muted);">06:00 ~ 10:00</div>
+              </div>
+              <div class="form-grid form-grid-3" style="gap:var(--sp-3);">
+                <div class="form-group">
+                  <label class="form-label">투입량 (kg)</label>
+                  <input type="number" class="form-input" value="3200" readonly style="background:var(--color-surface-2);">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">완료량 (kg)</label>
+                  <input type="number" class="input-qty form-input" value="3145">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">손실량 (kg)</label>
+                  <input type="number" class="form-input" value="55" readonly style="background:#fff5f5; color:var(--color-accent);">
+                </div>
+              </div>
+            </div>
+            <hr class="divider">
+
+            <!-- Process: 양념 배합 -->
+            <div style="margin-bottom: var(--sp-5); margin-top: var(--sp-5);">
+              <div style="display:flex; align-items:center; gap:var(--sp-3); margin-bottom:var(--sp-3);">
+                <div style="font-size:var(--text-base); font-weight:700;">양념 배합 공정</div>
+                <span class="badge pass">완료</span>
+                <div style="margin-left:auto; font-size:var(--text-xs); color:var(--color-text-muted);">10:00 ~ 13:00</div>
+              </div>
+              <div class="form-grid form-grid-3" style="gap:var(--sp-3);">
+                <div class="form-group">
+                  <label class="form-label">배합 배치수</label>
+                  <input type="number" class="form-input" value="12" readonly style="background:var(--color-surface-2);">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">완료 배치</label>
+                  <input type="number" class="input-qty form-input" value="12">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">배합 중량 (kg)</label>
+                  <input type="number" class="form-input" value="3100" readonly style="background:var(--color-surface-2);">
+                </div>
+              </div>
+            </div>
+            <hr class="divider">
+
+            <!-- Process: 포장 (ongoing) -->
+            <div style="margin-top: var(--sp-5);">
+              <div style="display:flex; align-items:center; gap:var(--sp-3); margin-bottom:var(--sp-3);">
+                <div style="font-size:var(--text-base); font-weight:700;">포장 공정</div>
+                <span class="badge info">진행중</span>
+                <div style="margin-left:auto; font-size:var(--text-xs); color:var(--color-text-muted);">13:30 ~ (진행중)</div>
+              </div>
+              <div class="form-grid form-grid-3" style="gap:var(--sp-3);">
+                <div class="form-group">
+                  <label class="form-label">포장 목표 (ea)</label>
+                  <input type="number" class="form-input" value="4200" readonly style="background:var(--color-surface-2);">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">완료 수량 (ea) <span class="required">*</span></label>
+                  <input type="number" class="input-qty form-input" value="2870" placeholder="입력...">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">불량 수량 (ea)</label>
+                  <input type="number" class="input-qty form-input" value="23" style="border-color:var(--color-accent);">
+                </div>
+              </div>
+              <div class="form-group mt-4">
+                <label class="form-label">작업 특이사항</label>
+                <textarea class="form-textarea" style="min-height:60px;" placeholder="설비 이상, 원료 부족 등 특이사항 입력...">포장기 C-3 일시 정지 (13:50~14:10, 20분) — 포장지 걸림 현상. 재가동 완료.</textarea>
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:flex-end; gap:var(--sp-3); margin-top:var(--sp-5);">
+              <button class="btn btn-outline" onclick="window.showToast('임시 저장되었습니다.', 'warning')">임시 저장</button>
+              <button class="btn btn-primary" onclick="window.showToast('공정 실적이 저장되었습니다.')">실적 저장</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Defect Log -->
+        <div style="display:flex; flex-direction:column; gap:var(--sp-5);">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">불량 발생 기록</div>
+              <span class="badge fail">오늘 148kg</span>
+            </div>
+            <div class="card-body">
+              <div class="defect-row" style="font-size:var(--text-xs); font-weight:600; text-transform:uppercase; color:var(--color-text-muted); padding-top:0;">
+                <div>공정</div>
+                <div>불량 유형</div>
+                <div style="text-align:right;">수량</div>
+                <div style="text-align:right;">조치</div>
+              </div>
+
+              <div class="defect-row">
+                <div class="defect-category">세척/절임</div>
+                <div class="defect-type">이물질 혼입</div>
+                <div style="text-align:right; color:var(--color-accent); font-weight:600;">12kg</div>
+                <div><span class="badge fail">폐기</span></div>
+              </div>
+
+              <div class="defect-row">
+                <div class="defect-category">양념 배합</div>
+                <div class="defect-type">배합비율 오차</div>
+                <div style="text-align:right; color:var(--color-warning); font-weight:600;">35kg</div>
+                <div><span class="badge cond">재작업</span></div>
+              </div>
+
+              <div class="defect-row">
+                <div class="defect-category">포장</div>
+                <div class="defect-type">포장 불량 (밀봉)</div>
+                <div style="text-align:right; color:var(--color-accent); font-weight:600;">23ea</div>
+                <div><span class="badge cond">재포장</span></div>
+              </div>
+
+              <div class="defect-row">
+                <div class="defect-category">포장</div>
+                <div class="defect-type">중량 미달</div>
+                <div style="text-align:right; color:var(--color-accent); font-weight:600;">18kg</div>
+                <div><span class="badge fail">폐기</span></div>
+              </div>
+
+              <div style="margin-top:var(--sp-4);">
+                <button class="btn btn-outline w-full" style="justify-content:center;" onclick="window.showToast('불량 등록 폼이 열립니다.')">+ 불량 추가 등록</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Downtime log -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">비가동 기록</div>
+              <span class="badge neutral">총 35분</span>
+            </div>
+            <div class="card-body">
+              <div style="display:flex; flex-direction:column; gap:var(--sp-3);">
+                <div style="display:flex; align-items:center; gap:var(--sp-3); font-size:var(--text-sm);">
+                  <div style="font-family:var(--font-mono); font-size:var(--text-xs); color:var(--color-text-muted); width:100px;">13:50~14:10</div>
+                  <div style="flex:1;">포장기 C-3 걸림</div>
+                  <div style="font-weight:600; color:var(--color-warning);">20분</div>
+                </div>
+                <div style="display:flex; align-items:center; gap:var(--sp-3); font-size:var(--text-sm);">
+                  <div style="font-family:var(--font-mono); font-size:var(--text-xs); color:var(--color-text-muted); width:100px;">12:00~12:15</div>
+                  <div style="flex:1;">원료 교체 (고춧가루)</div>
+                  <div style="font-weight:600; color:var(--color-info);">15분</div>
+                </div>
+              </div>
+              <div style="margin-top:var(--sp-4);">
+                <button class="btn btn-outline w-full" style="justify-content:center;" onclick="window.showToast('비가동 등록 폼이 열립니다.', 'warning')">+ 비가동 추가</button>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /right column -->
+      </div><!-- /bottom grid -->
+
+    </main>
+  </div>
+</div>
+<script src="../scripts/app.js"></script>
+</body>
+</html>

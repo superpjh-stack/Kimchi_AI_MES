@@ -1,0 +1,45 @@
+{
+  "kpi": {
+    "todayProduction": { "value": 8240, "unit": "kg", "target": 10000, "achievementRate": 82.4 },
+    "defectRate":      { "value": 1.8,  "unit": "%",  "threshold": 2.0, "status": "normal" },
+    "lowStockItems":   { "count": 3, "items": ["고춧가루", "마늘", "천일염"] },
+    "aiAlerts":        { "count": 3, "unresolved": 3, "critical": 1 }
+  },
+  "timeline": [
+    { "time": "06:00", "event": "원자재 입고 검사 완료", "detail": "배추 2,000kg · 고춧가루 300kg 합격", "status": "done" },
+    { "time": "07:30", "event": "1차 세척/절임 공정 시작", "detail": "라인 A · B 동시 가동", "status": "done" },
+    { "time": "10:00", "event": "양념 배합 공정", "detail": "배합비율 표준 준수 확인", "status": "done" },
+    { "time": "13:30", "event": "숙성/포장 공정", "detail": "포장 라인 C 가동 · 예상 완료 16:00", "status": "running" },
+    { "time": "16:30", "event": "최종 품질검사", "detail": "pH · 염도 · 식감 측정 예정", "status": "pending" },
+    { "time": "17:30", "event": "출하 준비", "detail": "냉장차 2대 배차 확정", "status": "pending" }
+  ],
+  "processProgress": [
+    { "name": "세척/절임",  "progress": 100, "status": "done" },
+    { "name": "양념 배합",  "progress": 100, "status": "done" },
+    { "name": "숙성",       "progress": 68,  "status": "running" },
+    { "name": "포장",       "progress": 45,  "status": "running" },
+    { "name": "품질검사",   "progress": 0,   "status": "pending" }
+  ],
+  "aiAlerts": [
+    { "id": "AI-001", "severity": "critical", "title": "온도 이상 감지", "detail": "숙성실 B구역 · 현재 8.2°C (기준 4-6°C)", "confidence": 94, "time": "14:23", "status": "unresolved" },
+    { "id": "AI-002", "severity": "warning",  "title": "pH 편차 감지",   "detail": "포장 라인 C · 배치 #2024-047",             "confidence": 78, "time": "13:55", "status": "monitoring" },
+    { "id": "AI-003", "severity": "warning",  "title": "염도 상승 추세", "detail": "양념 배합 라인 A · 추이 모니터링 중",      "confidence": 71, "time": "12:10", "status": "monitoring" }
+  ],
+  "weeklyTrend": [
+    { "day": "월", "plan": 10000, "actual": 9200  },
+    { "day": "화", "plan": 10000, "actual": 10500 },
+    { "day": "수", "plan": 10000, "actual": 8800  },
+    { "day": "목", "plan": 10000, "actual": 11000 },
+    { "day": "금", "plan": 10000, "actual": 8240,  "isToday": true },
+    { "day": "토", "plan": 6000,  "actual": 0      }
+  ],
+  "weeklySummary": {
+    "totalProduction": 41240,
+    "weeklyTarget":    50000,
+    "avgDefectRate":   1.6,
+    "aiAlertCount":    8,
+    "resolvedAlerts":  7,
+    "shipmentKg":      38500,
+    "shipmentCustomers": 15
+  }
+}

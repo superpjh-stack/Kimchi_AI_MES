@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 이상감지 모니터링 — 꽃순이김치 AI MES</title>
+  <link rel="stylesheet" href="../styles/main.css">
+  <style>
+    .sensor-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--sp-4);
+    }
+    @media(max-width:1024px) { .sensor-grid { grid-template-columns: repeat(2,1fr); } }
+    @media(max-width:768px)  { .sensor-grid { grid-template-columns: 1fr; } }
+
+    .sensor-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--sp-4) var(--sp-5);
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.15s;
+    }
+    .sensor-card:hover { box-shadow: var(--shadow-md); }
+    .sensor-card.anomaly {
+      border-color: var(--color-accent);
+      background: linear-gradient(135deg, #fff 0%, #fff5f5 100%);
+    }
+    .sensor-card.warning {
+      border-color: var(--color-warning);
+      background: linear-gradient(135deg, #fff 0%, #fffbeb 100%);
+    }
+    .sensor-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--sp-3);
+    }
+    .sensor-name {
+      font-size: var(--text-sm);
+      font-weight: 700;
+    }
+    .sensor-location {
+      font-size: var(--text-xs);
+      color: var(--color-text-muted);
+      margin-top: 2px;
+    }
+    .sensor-value-big {
+      font-size: var(--text-2xl);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      margin: var(--sp-2) 0;
+    }
+    .sensor-unit {
+      font-size: var(--text-sm);
+      font-weight: 400;
+      color: var(--color-text-muted);
+    }
+    .sensor-range {
+      font-size: var(--text-xs);
+      color: var(--color-text-muted);
+      margin-bottom: var(--sp-3);
+    }
+    /* Mini sparkline placeholder */
+    .sparkline {
+      height: 40px;
+      background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+      border-radius: var(--radius-sm);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      padding: 4px 6px;
+      gap: 3px;
+    }
+    .sparkline.anomaly-chart {
+      background: linear-gradient(135deg, #fff5f5, #fee2e2);
+    }
+    .sparkline.warning-chart {
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+    }
+    .spark-bar {
+      flex: 1;
+      border-radius: 1px 1px 0 0;
+      background: var(--color-primary);
+      opacity: 0.7;
+      min-height: 4px;
+    }
+    .spark-bar.spike {
+      background: var(--color-accent);
+      opacity: 0.9;
+    }
+    .spark-bar.warn {
+      background: var(--color-warning);
+      opacity: 0.9;
+    }
+
+    .anomaly-list-item {
+      display: flex;
+      gap: var(--sp-3);
+      padding: var(--sp-4);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border);
+      margin-bottom: var(--sp-3);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .anomaly-list-item:hover { box-shadow: var(--shadow-md); transform: translateX(2px); }
+    .anomaly-list-item.critical { border-color: var(--color-accent); background: #fff5f5; }
+    .anomaly-list-item.warning  { border-color: var(--color-warning); background: #fffbeb; }
+    .anomaly-list-item.resolved { border-color: var(--color-border); background: var(--color-surface-2); opacity: 0.75; }
+    .anomaly-severity {
+      width: 36px; height: 36px;
+      border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2em;
+      flex-shrink: 0;
+    }
+    .anomaly-severity.critical { background: var(--color-accent-light); }
+    .anomaly-severity.warning  { background: var(--color-warning-light); }
+    .anomaly-severity.resolved { background: var(--color-surface-2); }
+    .anomaly-body { flex: 1; }
+    .anomaly-title { font-size: var(--text-sm); font-weight: 600; }
+    .anomaly-meta  { font-size: var(--text-xs); color: var(--color-text-secondary); margin-top: 2px; }
+    .anomaly-confidence {
+      font-size: var(--text-xs);
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+    }
+    .anomaly-confidence.critical { background: var(--color-accent-light); color: var(--color-accent); }
+    .anomaly-confidence.warning  { background: var(--color-warning-light); color: var(--color-warning); }
+    .anomaly-confidence.resolved { background: var(--color-primary-light); color: var(--color-primary); }
+    .anomaly-time { font-size: var(--text-xs); color: var(--color-text-muted); white-space: nowrap; align-self: flex-start; }
+
+    /* Detail Panel */
+    .detail-panel {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--sp-5);
+      box-shadow: var(--shadow-sm);
+    }
+    .detail-stat-row {
+      display: flex;
+      justify-content: space-between;
+      padding: var(--sp-2) 0;
+      border-bottom: 1px solid var(--color-border);
+      font-size: var(--text-sm);
+    }
+    .detail-stat-row:last-child { border-bottom: none; }
+    .detail-stat-label { color: var(--color-text-secondary); }
+    .detail-stat-value { font-weight: 600; }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+
+  <aside class="sidebar">
+    <div class="sidebar-logo">🥬 꽃순이 MES <span class="logo-badge">AI</span></div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">메인</div>
+      <a class="nav-item" href="index.html"><span class="nav-icon">📊</span> 대시보드</a>
+      <div class="nav-section-label">생산관리</div>
+      <a class="nav-item" href="incoming.html"><span class="nav-icon">📦</span> 입고검사</a>
+      <a class="nav-item" href="inventory.html"><span class="nav-icon">🗄️</span> 재고현황 <span class="nav-badge">2</span></a>
+      <a class="nav-item" href="production.html"><span class="nav-icon">🏭</span> 생산실적</a>
+      <div class="nav-section-label">품질/출하</div>
+      <a class="nav-item" href="quality.html"><span class="nav-icon">🧪</span> 품질검사</a>
+      <a class="nav-item" href="#"><span class="nav-icon">🚚</span> 출하관리</a>
+      <div class="nav-section-label">AI 분석</div>
+      <a class="nav-item active" href="ai-monitor.html"><span class="nav-icon">🤖</span> AI 이상감지 <span class="nav-badge">3</span></a>
+      <div class="nav-section-label">설정</div>
+      <a class="nav-item" href="#"><span class="nav-icon">⚙️</span> 마스터데이터</a>
+    </nav>
+    <div class="sidebar-footer">v1.0.0-beta · 평창꽃순이김치</div>
+  </aside>
+
+  <div class="main-content">
+    <header class="top-header">
+      <button class="mobile-hamburger">☰</button>
+      <div>
+        <div class="header-title">AI 이상감지 모니터링</div>
+        <div class="breadcrumb">AI 분석 › <span>이상감지</span></div>
+      </div>
+      <div style="margin-left:auto; display:flex; align-items:center; gap:var(--sp-4);">
+        <div style="display:flex; align-items:center; gap:6px; font-size:var(--text-sm); color:var(--color-primary); font-weight:600;">
+          <div style="width:8px;height:8px;border-radius:50%;background:var(--color-primary);animation:pulse 1.5s infinite;"></div>
+          AI 엔진 정상 가동중
+        </div>
+        <div id="realtime-clock" style="font-size:var(--text-sm); color:var(--color-text-secondary);"></div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-outline btn-sm">임계값 설정</button>
+        <button class="btn btn-outline btn-sm">모델 상태</button>
+        <div class="header-btn has-alert">🔔</div>
+        <div class="user-avatar">김</div>
+      </div>
+    </header>
+
+    <main class="page-body">
+
+      <!-- KPI Row -->
+      <div class="bento-grid bento-grid-4 mb-6">
+        <div class="kpi-card red">
+          <div class="kpi-label">미처리 이상</div>
+          <div class="kpi-value red">3<span style="font-size:var(--text-base);font-weight:400;color:var(--color-text-muted);"> 건</span></div>
+          <div class="kpi-sub">즉시 확인 필요</div>
+        </div>
+        <div class="kpi-card amber">
+          <div class="kpi-label">오늘 감지 총계</div>
+          <div class="kpi-value amber">8<span style="font-size:var(--text-base);font-weight:400;color:var(--color-text-muted);"> 건</span></div>
+          <div class="kpi-sub">5건 처리완료</div>
+        </div>
+        <div class="kpi-card blue">
+          <div class="kpi-label">AI 정확도 (이번달)</div>
+          <div class="kpi-value blue">96.2<span style="font-size:var(--text-base);font-weight:400;color:var(--color-text-muted);"> %</span></div>
+          <div class="kpi-sub">False Positive 3.8%</div>
+        </div>
+        <div class="kpi-card green">
+          <div class="kpi-label">모니터링 센서</div>
+          <div class="kpi-value green">18<span style="font-size:var(--text-base);font-weight:400;color:var(--color-text-muted);"> 개</span></div>
+          <div class="kpi-sub">전체 정상 연결</div>
+        </div>
+      </div>
+
+      <!-- Sensor Dashboard -->
+      <div class="card mb-5">
+        <div class="card-header">
+          <div class="card-title">실시간 센서 현황</div>
+          <div style="display:flex; align-items:center; gap:var(--sp-3);">
+            <span style="font-size:var(--text-xs); color:var(--color-text-muted);">2초 간격 갱신</span>
+            <button class="btn btn-ghost btn-sm">전체 보기</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="sensor-grid">
+
+            <!-- 숙성실 B구역 온도 - ANOMALY -->
+            <div class="sensor-card anomaly">
+              <div class="sensor-header">
+                <div>
+                  <div class="sensor-name">온도 센서 B-02</div>
+                  <div class="sensor-location">숙성실 B구역</div>
+                </div>
+                <span class="badge fail">이상</span>
+              </div>
+              <div class="sensor-value-big" style="color:var(--color-accent);">
+                <span data-sensor="temp" data-base="8.2" data-noise="0.3" data-min="4" data-max="6">8.2</span>
+                <span class="sensor-unit">°C</span>
+              </div>
+              <div class="sensor-range">허용범위: 4.0 ~ 6.0°C · 초과 +2.2°C</div>
+              <div class="sparkline anomaly-chart">
+                <div class="spark-bar" style="height:60%"></div>
+                <div class="spark-bar" style="height:55%"></div>
+                <div class="spark-bar" style="height:58%"></div>
+                <div class="spark-bar" style="height:65%"></div>
+                <div class="spark-bar" style="height:62%"></div>
+                <div class="spark-bar spike" style="height:90%"></div>
+                <div class="spark-bar spike" style="height:95%"></div>
+                <div class="spark-bar spike" style="height:100%"></div>
+              </div>
+              <div style="margin-top:var(--sp-3); display:flex; gap:var(--sp-2);">
+                <button class="btn btn-danger btn-sm" style="flex:1; justify-content:center;" onclick="window.showToast('현장 점검 요청이 전송되었습니다.', 'error')">점검 요청</button>
+                <button class="btn btn-outline btn-sm" style="flex:1; justify-content:center;">상세보기</button>
+              </div>
+            </div>
+
+            <!-- 포장라인 C pH - WARNING -->
+            <div class="sensor-card warning">
+              <div class="sensor-header">
+                <div>
+                  <div class="sensor-name">pH 센서 C-01</div>
+                  <div class="sensor-location">포장 라인 C</div>
+                </div>
+                <span class="badge cond">주의</span>
+              </div>
+              <div class="sensor-value-big" style="color:var(--color-warning);">
+                <span data-sensor="ph" data-base="4.1" data-noise="0.05" data-min="3.5" data-max="4.0">4.1</span>
+                <span class="sensor-unit">pH</span>
+              </div>
+              <div class="sensor-range">허용범위: 3.5 ~ 4.0pH · 상한 초과 +0.1</div>
+              <div class="sparkline warning-chart">
+                <div class="spark-bar" style="height:55%; background:var(--color-primary)"></div>
+                <div class="spark-bar" style="height:58%; background:var(--color-primary)"></div>
+                <div class="spark-bar" style="height:60%; background:var(--color-primary)"></div>
+                <div class="spark-bar warn" style="height:70%"></div>
+                <div class="spark-bar warn" style="height:75%"></div>
+                <div class="spark-bar warn" style="height:78%"></div>
+                <div class="spark-bar warn" style="height:80%"></div>
+                <div class="spark-bar warn" style="height:82%"></div>
+              </div>
+              <div style="margin-top:var(--sp-3); display:flex; gap:var(--sp-2);">
+                <button class="btn btn-outline btn-sm" style="flex:1; justify-content:center; border-color:var(--color-warning); color:var(--color-warning);" onclick="window.showToast('모니터링 중으로 변경되었습니다.', 'warning')">모니터링</button>
+                <button class="btn btn-outline btn-sm" style="flex:1; justify-content:center;">상세보기</button>
+              </div>
+            </div>
+
+            <!-- 양념라인 A 염도 - WARNING -->
+            <div class="sensor-card warning">
+              <div class="sensor-header">
+                <div>
+                  <div class="sensor-name">염도 센서 A-03</div>
+                  <div class="sensor-location">양념 배합 라인 A</div>
+                </div>
+                <span class="badge cond">추이주의</span>
+              </div>
+              <div class="sensor-value-big" style="color:var(--color-warning);">
+                <span data-sensor="salt" data-base="2.3" data-noise="0.08" data-min="1.8" data-max="2.2">2.3</span>
+                <span class="sensor-unit">%</span>
+              </div>
+              <div class="sensor-range">목표: 1.8 ~ 2.2% · 상승 추세 감지</div>
+              <div class="sparkline warning-chart">
+                <div class="spark-bar" style="height:50%; background:var(--color-primary)"></div>
+                <div class="spark-bar" style="height:53%; background:var(--color-primary)"></div>
+                <div class="spark-bar" style="height:57%; background:var(--color-primary)"></div>
+                <div class="spark-bar warn" style="height:62%"></div>
+                <div class="spark-bar warn" style="height:68%"></div>
+                <div class="spark-bar warn" style="height:73%"></div>
+                <div class="spark-bar warn" style="height:77%"></div>
+                <div class="spark-bar warn" style="height:82%"></div>
+              </div>
+              <div style="margin-top:var(--sp-3); display:flex; gap:var(--sp-2);">
+                <button class="btn btn-outline btn-sm" style="flex:1; justify-content:center; border-color:var(--color-warning); color:var(--color-warning);" onclick="window.showToast('배합비율 조정 알림을 전송했습니다.', 'warning')">조정 알림</button>
+                <button class="btn btn-outline btn-sm" style="flex:1; justify-content:center;">상세보기</button>
+              </div>
+            </div>
+
+            <!-- 숙성실 A 온도 - Normal -->
+            <div class="sensor-card">
+              <div class="sensor-header">
+                <div>
+                  <div class="sensor-name">온도 센서 A-01</div>
+                  <div class="sensor-location">숙성실 A구역</div>
+                </div>
+                <span class="badge pass">정상</span>
+              </div>
+              <div class="sensor-value-big" style="color:var(--color-primary);">
+                <span data-sensor="tempA" data-base="5.1" data-noise="0.2" data-min="4" data-max="6">5.1</span>
+                <span class="sensor-unit">°C</span>
+              </div>
+              <div class="sensor-range">허용범위: 4.0 ~ 6.0°C</div>
+              <div class="sparkline">
+                <div class="spark-bar" style="height:60%"></div>
+                <div class="spark-bar" style="height:62%"></div>
+                <div class="spark-bar" style="height:58%"></div>
+                <div class="spark-bar" style="height:61%"></div>
+                <div class="spark-bar" style="height:63%"></div>
+                <div class="spark-bar" style="height:59%"></div>
+                <div class="spark-bar" style="height:62%"></div>
+                <div class="spark-bar" style="height:61%"></div>
+              </div>
+              <div style="margin-top:var(--sp-3); display:flex; gap:var(--sp-2);">
+                <button class="btn btn-ghost btn-sm" style="flex:1; justify-content:center;">이력 보기</button>
+              </div>
+            </div>
+
+            <!-- 냉장고 습도 - Normal -->
+            <div class="sensor-card">
+              <div class="sensor-header">
+                <div>
+                  <div class="sensor-name">습도 센서 REF-01</div>
+                  <div class="sensor-location">완제품 냉장고</div>
+                </div>
+                <span class="badge pass">정상</span>
+              </div>
+              <div class="sensor-value-big" style="color:var(--color-primary);">
+                <span data-sensor="hum" data-base="78" data-noise="2" data-min="70" data-max="85">78</span>
+                <span class="sensor-unit">%RH</span>
+              </div>
+              <div class="sensor-range">허용범위: 70 ~ 85%RH</div>
+              <div class="sparkline">
+                <div class="spark-bar" style="height:65%"></div>
+                <div class="spark-bar" style="height:67%"></div>
+                <div class="spark-bar" style="height:66%"></div>
+                <div class="spark-bar" style="height:68%"></div>
+                <div class="spark-bar" style="height:65%"></div>
+                <div class="spark-bar" style="height:67%"></div>
+                <div class="spark-bar" style="height:69%"></div>
+                <div class="spark-bar" style="height:66%"></div>
+              </div>
+              <div style="margin-top:var(--sp-3); display:flex; gap:var(--sp-2);">
+                <button class="btn btn-ghost btn-sm" style="flex:1; justify-content:center;">이력 보기</button>
+              </div>
+            </div>
+
+            <!-- CO2 -->
+            <div class="sensor-card">
+              <div class="sensor-header">
+                <div>
+                  <div class="sensor-name">CO₂ 센서 FERM-01</div>
+                  <div class="sensor-location">발효실 전체</div>
+                </div>
+                <span class="badge pass">정상</span>
+              </div>
+              <div class="sensor-value-big" style="color:var(--color-primary);">
+                <span data-sensor="co2" data-base="1200" data-noise="50" data-min="800" data-max="1500">1,200</span>
+                <span class="sensor-unit">ppm</span>
+              </div>
+              <div class="sensor-range">허용범위: 800 ~ 1,500ppm</div>
+              <div class="sparkline">
+                <div class="spark-bar" style="height:55%"></div>
+                <div class="spark-bar" style="height:57%"></div>
+                <div class="spark-bar" style="height:60%"></div>
+                <div class="spark-bar" style="height:58%"></div>
+                <div class="spark-bar" style="height:56%"></div>
+                <div class="spark-bar" style="height:59%"></div>
+                <div class="spark-bar" style="height:58%"></div>
+                <div class="spark-bar" style="height:57%"></div>
+              </div>
+              <div style="margin-top:var(--sp-3); display:flex; gap:var(--sp-2);">
+                <button class="btn btn-ghost btn-sm" style="flex:1; justify-content:center;">이력 보기</button>
+              </div>
+            </div>
+
+          </div><!-- /sensor-grid -->
+        </div>
+      </div>
+
+      <!-- Alert List + Detail Panel -->
+      <div class="bento-grid" style="grid-template-columns: 1fr 340px; gap: var(--sp-5);">
+
+        <!-- Alert List -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">이상감지 알림 목록</div>
+            <div style="display:flex; gap:var(--sp-2);">
+              <select class="form-select" style="width:110px; padding:5px 8px; font-size:var(--text-sm);">
+                <option>전체</option>
+                <option>미처리</option>
+                <option>처리중</option>
+                <option>완료</option>
+              </select>
+              <button class="btn btn-ghost btn-sm">Excel</button>
+            </div>
+          </div>
+          <div class="card-body" style="padding-top: var(--sp-3);">
+
+            <div class="anomaly-list-item critical">
+              <div class="anomaly-severity critical">🚨</div>
+              <div class="anomaly-body">
+                <div class="anomaly-title">온도 이상 — 숙성실 B구역</div>
+                <div class="anomaly-meta">센서: B-02 · 현재 8.2°C (기준 4~6°C) · 지속 23분</div>
+                <div style="display:flex; align-items:center; gap:var(--sp-2); margin-top:var(--sp-2);">
+                  <span class="anomaly-confidence critical">AI 확신도 94%</span>
+                  <span class="badge fail">미처리</span>
+                </div>
+              </div>
+              <div style="display:flex; flex-direction:column; align-items:flex-end; gap:var(--sp-2);">
+                <div class="anomaly-time">14:23</div>
+                <button class="btn btn-danger btn-sm" onclick="window.showToast('점검 요청이 발송되었습니다.', 'error')">처리</button>
+              </div>
+            </div>
+
+            <div class="anomaly-list-item warning">
+              <div class="anomaly-severity warning">⚠️</div>
+              <div class="anomaly-body">
+                <div class="anomaly-title">pH 상승 감지 — 포장 라인 C</div>
+                <div class="anomaly-meta">센서: C-01 · pH 4.1 (기준 3.5~4.0) · 배치 #2024-047</div>
+                <div style="display:flex; align-items:center; gap:var(--sp-2); margin-top:var(--sp-2);">
+                  <span class="anomaly-confidence warning">AI 확신도 78%</span>
+                  <span class="badge cond">모니터링</span>
+                </div>
+              </div>
+              <div style="display:flex; flex-direction:column; align-items:flex-end; gap:var(--sp-2);">
+                <div class="anomaly-time">13:55</div>
+                <button class="btn btn-outline btn-sm" onclick="window.showToast('상세 분석 패널이 열립니다.')">상세</button>
+              </div>
+            </div>
+
+            <div class="anomaly-list-item warning">
+              <div class="anomaly-severity warning">⚠️</div>
+              <div class="anomaly-body">
+                <div class="anomaly-title">염도 상승 추세 — 양념 배합 A</div>
+                <div class="anomaly-meta">센서: A-03 · 2.3% (목표 1.8~2.2%) · 30분간 상승 추세</div>
+                <div style="display:flex; align-items:center; gap:var(--sp-2); margin-top:var(--sp-2);">
+                  <span class="anomaly-confidence warning">AI 확신도 71%</span>
+                  <span class="badge cond">모니터링</span>
+                </div>
+              </div>
+              <div style="display:flex; flex-direction:column; align-items:flex-end; gap:var(--sp-2);">
+                <div class="anomaly-time">12:10</div>
+                <button class="btn btn-outline btn-sm">상세</button>
+              </div>
+            </div>
+
+            <hr class="divider">
+            <div style="font-size:var(--text-xs); font-weight:600; text-transform:uppercase; letter-spacing:0.06em; color:var(--color-text-muted); margin-bottom:var(--sp-3);">처리 완료</div>
+
+            <div class="anomaly-list-item resolved">
+              <div class="anomaly-severity resolved">✅</div>
+              <div class="anomaly-body">
+                <div class="anomaly-title" style="color:var(--color-text-secondary);">포장기 C-3 진동 이상</div>
+                <div class="anomaly-meta">설비 점검 완료 · 처리자: 설비팀 이기사</div>
+                <div style="display:flex; align-items:center; gap:var(--sp-2); margin-top:var(--sp-2);">
+                  <span class="anomaly-confidence resolved">처리완료</span>
+                  <span style="font-size:var(--text-xs); color:var(--color-text-muted);">소요: 20분</span>
+                </div>
+              </div>
+              <div class="anomaly-time">13:50</div>
+            </div>
+
+            <div class="anomaly-list-item resolved">
+              <div class="anomaly-severity resolved">✅</div>
+              <div class="anomaly-body">
+                <div class="anomaly-title" style="color:var(--color-text-secondary);">냉장고 온도 편차</div>
+                <div class="anomaly-meta">문 밀폐 불량 확인 후 조치 · 처리자: 창고팀 박창고</div>
+                <div style="display:flex; align-items:center; gap:var(--sp-2); margin-top:var(--sp-2);">
+                  <span class="anomaly-confidence resolved">처리완료</span>
+                </div>
+              </div>
+              <div class="anomaly-time">10:15</div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Detail Analysis Panel -->
+        <div style="display:flex; flex-direction:column; gap:var(--sp-5);">
+          <div class="detail-panel">
+            <div style="display:flex; align-items:center; gap:var(--sp-2); margin-bottom:var(--sp-4);">
+              <div style="font-size:1.2em;">🤖</div>
+              <div style="font-size:var(--text-sm); font-weight:700;">AI 이상 상세 분석</div>
+              <span class="badge fail" style="margin-left:auto;">긴급</span>
+            </div>
+            <div style="font-size:var(--text-sm); font-weight:600; margin-bottom:var(--sp-1);">숙성실 B구역 온도 이상</div>
+            <div style="font-size:var(--text-xs); color:var(--color-text-muted); margin-bottom:var(--sp-4);">감지시각: 2026-04-24 14:23:17</div>
+
+            <div>
+              <div class="detail-stat-row">
+                <span class="detail-stat-label">감지 모델</span>
+                <span class="detail-stat-value">LSTM Anomaly v2.3</span>
+              </div>
+              <div class="detail-stat-row">
+                <span class="detail-stat-label">확신도</span>
+                <span class="detail-stat-value" style="color:var(--color-accent);">94.2%</span>
+              </div>
+              <div class="detail-stat-row">
+                <span class="detail-stat-label">현재값</span>
+                <span class="detail-stat-value" style="color:var(--color-accent);">8.2°C</span>
+              </div>
+              <div class="detail-stat-row">
+                <span class="detail-stat-label">허용범위</span>
+                <span class="detail-stat-value">4.0 ~ 6.0°C</span>
+              </div>
+              <div class="detail-stat-row">
+                <span class="detail-stat-label">이탈 지속</span>
+                <span class="detail-stat-value" style="color:var(--color-accent);">23분</span>
+              </div>
+              <div class="detail-stat-row">
+                <span class="detail-stat-label">유사 사례</span>
+                <span class="detail-stat-value">3건 (과거 6개월)</span>
+              </div>
+            </div>
+
+            <hr class="divider">
+
+            <div style="font-size:var(--text-sm); font-weight:600; margin-bottom:var(--sp-2);">AI 추천 조치</div>
+            <div style="font-size:var(--text-xs); line-height:1.7; color:var(--color-text-secondary);">
+              1. 숙성실 B구역 냉각 설비 즉시 점검<br>
+              2. 해당 구역 제품 임시 이동 검토<br>
+              3. 냉각 컴프레서 필터 청소 또는 교체<br>
+              4. 과거 유사 사례: 컴프레서 과부하 (2024-11 · 2025-02)
+            </div>
+
+            <div style="display:flex; gap:var(--sp-2); margin-top:var(--sp-4);">
+              <button class="btn btn-danger" style="flex:1; justify-content:center; font-size:var(--text-sm);" onclick="window.showToast('점검 요청이 발송되었습니다.', 'error')">
+                점검 요청 발송
+              </button>
+            </div>
+            <button class="btn btn-ghost w-full" style="justify-content:center; margin-top:var(--sp-2); font-size:var(--text-sm);" onclick="window.showToast('오탐으로 분류되었습니다.', 'warning')">
+              오탐으로 분류 (False Positive)
+            </button>
+          </div>
+
+          <!-- AI Model Status -->
+          <div class="detail-panel">
+            <div style="font-size:var(--text-sm); font-weight:700; margin-bottom:var(--sp-4);">AI 모델 상태</div>
+            <div class="detail-stat-row">
+              <span class="detail-stat-label">모델 버전</span>
+              <span class="detail-stat-value">v2.3.1</span>
+            </div>
+            <div class="detail-stat-row">
+              <span class="detail-stat-label">마지막 학습</span>
+              <span class="detail-stat-value">2026-04-20</span>
+            </div>
+            <div class="detail-stat-row">
+              <span class="detail-stat-label">이번달 정확도</span>
+              <span class="detail-stat-value" style="color:var(--color-primary);">96.2%</span>
+            </div>
+            <div class="detail-stat-row">
+              <span class="detail-stat-label">오늘 처리 이벤트</span>
+              <span class="detail-stat-value">1,247건</span>
+            </div>
+            <div class="detail-stat-row">
+              <span class="detail-stat-label">인프라 상태</span>
+              <span class="detail-stat-value" style="color:var(--color-primary);">정상 (FastAPI)</span>
+            </div>
+            <div style="margin-top:var(--sp-4);">
+              <button class="btn btn-outline btn-sm w-full" style="justify-content:center;" onclick="window.showToast('재학습이 예약되었습니다.', 'warning')">
+                모델 재학습 예약
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /Alert grid -->
+
+    </main>
+  </div>
+</div>
+<script src="../scripts/app.js"></script>
+</body>
+</html>

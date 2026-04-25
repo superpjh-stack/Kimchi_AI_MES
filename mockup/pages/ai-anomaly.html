@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 이상감지 — 꽃순이김치 AI MES</title>
+  <link rel="stylesheet" href="../styles/charts.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    .sensor-selector {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .sensor-btn {
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 2px solid #e2e8f0;
+      background: white;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: #64748b;
+    }
+    .sensor-btn.active-danger { border-color: #ef4444; background: #fef2f2; color: #dc2626; }
+    .sensor-btn.active-warning { border-color: #f59e0b; background: #fffbeb; color: #d97706; }
+    .sensor-btn.active-normal { border-color: #22c55e; background: #f0fdf4; color: #16a34a; }
+
+    .confidence-bar {
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+    .confidence-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+    }
+
+    .anomaly-status-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .stat-mini-card {
+      background: white;
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      text-align: center;
+    }
+
+    .stat-mini-value {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .stat-mini-label {
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrapper">
+  <div class="top-bar">
+    <span class="logo">꽃순이김치 AI MES</span>
+    <div class="status-badge">
+      <div class="pulse-dot"></div>
+      <span>AI 이상감지 · 실시간 · WebSocket 연결 중</span>
+    </div>
+    <a href="dashboard-executive.html" style="color:#94a3b8; text-decoration:none; font-size:13px;">← 대시보드</a>
+  </div>
+
+  <div class="page-content">
+
+    <div style="font-size:28px; font-weight:800; color:#0f172a; margin-bottom:6px;">AI 이상감지 모니터링</div>
+    <div style="font-size:14px; color:#64748b; margin-bottom:24px;">센서 실시간 모니터링 · InfluxDB + Python FastAPI AI 서비스</div>
+
+    <!-- 요약 스탯 -->
+    <div class="anomaly-status-grid">
+      <div class="stat-mini-card">
+        <div class="stat-mini-value" style="color:#1e293b;">24</div>
+        <div class="stat-mini-label">전체 센서</div>
+      </div>
+      <div class="stat-mini-card">
+        <div class="stat-mini-value" style="color:#22c55e;">22</div>
+        <div class="stat-mini-label">정상</div>
+      </div>
+      <div class="stat-mini-card">
+        <div class="stat-mini-value" style="color:#ef4444;">2</div>
+        <div class="stat-mini-label">이상 감지</div>
+      </div>
+      <div class="stat-mini-card">
+        <div class="stat-mini-value" style="color:#64748b;">1</div>
+        <div class="stat-mini-label">오늘 해결</div>
+      </div>
+    </div>
+
+    <!-- 센서 선택 -->
+    <div class="section-title" style="font-size:18px; margin-bottom:12px;">센서 선택</div>
+    <div class="sensor-selector">
+      <button class="sensor-btn active-danger">TEMP-003 숙성실 3구역 온도</button>
+      <button class="sensor-btn active-danger">PH-007 혼합공정 pH</button>
+      <button class="sensor-btn">TEMP-001 세척실</button>
+      <button class="sensor-btn">HUM-002 포장실 습도</button>
+      <button class="sensor-btn">WEIGHT-001 계량기</button>
+      <button class="sensor-btn">PH-001 절임조 1호</button>
+    </div>
+
+    <!-- 센서 실시간 라인 차트 -->
+    <div style="display:grid; grid-template-columns:2fr 1fr; gap:16px; margin-bottom:24px;">
+      <div class="chart-card">
+        <div class="chart-card-header">
+          <div>
+            <div class="chart-card-title">TEMP-003 — 숙성실 3구역 온도 (실시간)</div>
+            <div class="chart-card-subtitle">정상범위: 2~7°C · 경고: 0~9°C · 5분 간격 측정</div>
+          </div>
+          <div style="text-align:right; font-size:11px; color:#64748b;">
+            <div>현재값: <span style="font-size:18px; font-weight:800; color:#ef4444;">8.2°C</span></div>
+            <div style="margin-top:4px;">갱신: WebSocket 5초</div>
+          </div>
+        </div>
+        <div class="chart-area">
+          <canvas id="sensorLineChart" height="180"></canvas>
+        </div>
+        <div class="chart-legend">
+          <div class="legend-item"><div class="legend-line" style="background:#3b82f6;"></div><span>온도</span></div>
+          <div class="legend-item"><div class="legend-line" style="background:#22c55e; opacity:0.3; height:8px; border-radius:4px; width:20px;"></div><span>정상범위 (2-7°C)</span></div>
+          <div class="legend-item"><div class="legend-line" style="background:#f59e0b; opacity:0.2; height:8px; border-radius:4px; width:20px;"></div><span>경고범위 (7-9°C)</span></div>
+        </div>
+        <div style="background:#fef2f2; border-radius:8px; padding:10px 14px; margin-top:12px; display:flex; align-items:center; gap:12px;">
+          <div style="font-size:22px;">!</div>
+          <div>
+            <div style="font-weight:700; color:#dc2626; font-size:14px;">이상 감지 — 08:35 발생 (지속 중)</div>
+            <div style="font-size:12px; color:#64748b; margin-top:2px;">AI 예측 신뢰도 94% · 숙성실 냉각 시스템 점검 필요</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI 예측 신뢰도 게이지 -->
+      <div class="chart-card">
+        <div class="chart-card-header">
+          <div>
+            <div class="chart-card-title">AI 예측 신뢰도</div>
+            <div class="chart-card-subtitle">활성 이상 감지 항목</div>
+          </div>
+        </div>
+
+        <!-- TEMP-003 Confidence -->
+        <div style="margin-bottom:20px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <div>
+              <div style="font-weight:700; font-size:14px;">TEMP-003</div>
+              <div style="font-size:12px; color:#64748b;">숙성실 3구역 온도이상</div>
+            </div>
+            <div style="font-size:24px; font-weight:800; color:#ef4444;">94%</div>
+          </div>
+          <div class="confidence-bar">
+            <div class="confidence-fill" style="width:94%;"></div>
+          </div>
+          <div style="font-size:11px; color:#94a3b8; margin-top:4px;">예측: 이상 지속 예상 · 30분 내 조치 권고</div>
+        </div>
+
+        <!-- PH-007 Confidence -->
+        <div style="margin-bottom:20px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <div>
+              <div style="font-weight:700; font-size:14px;">PH-007</div>
+              <div style="font-size:12px; color:#64748b;">혼합공정 pH 이상</div>
+            </div>
+            <div style="font-size:24px; font-weight:800; color:#ef4444;">87%</div>
+          </div>
+          <div class="confidence-bar">
+            <div class="confidence-fill" style="width:87%;"></div>
+          </div>
+          <div style="font-size:11px; color:#94a3b8; margin-top:4px;">예측: 조치 시 정상 복귀 가능</div>
+        </div>
+
+        <!-- Gauge SVG Visual -->
+        <div style="text-align:center; margin-top:8px;">
+          <svg width="160" height="100" viewBox="0 0 160 100">
+            <!-- Arc background -->
+            <path d="M 20 90 A 60 60 0 0 1 140 90" fill="none" stroke="#f1f5f9" stroke-width="14" stroke-linecap="round"/>
+            <!-- Arc fill (94%) -->
+            <path d="M 20 90 A 60 60 0 0 1 140 90" fill="none" stroke="#ef4444" stroke-width="14" stroke-linecap="round"
+              stroke-dasharray="188" stroke-dashoffset="11"/>
+            <!-- Center text -->
+            <text x="80" y="85" text-anchor="middle" font-size="22" font-weight="800" fill="#ef4444">94%</text>
+            <text x="80" y="100" text-anchor="middle" font-size="10" fill="#94a3b8">신뢰도</text>
+            <!-- Scale labels -->
+            <text x="18" y="100" text-anchor="middle" font-size="9" fill="#94a3b8">0</text>
+            <text x="142" y="100" text-anchor="middle" font-size="9" fill="#94a3b8">100</text>
+          </svg>
+        </div>
+
+        <div style="margin-top:12px; padding:12px; background:#f8fafc; border-radius:8px; font-size:12px; color:#64748b;">
+          <div style="font-weight:600; color:#1e293b; margin-bottom:4px;">Recharts 구현: RadialBarChart</div>
+          <div>innerRadius / outerRadius + startAngle / endAngle 설정으로 반원 게이지 구현</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 이상 발생 타임라인 + 히트맵 -->
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:24px;">
+
+      <!-- Timeline -->
+      <div class="chart-card">
+        <div class="chart-card-header">
+          <div>
+            <div class="chart-card-title">이상 발생 타임라인</div>
+            <div class="chart-card-subtitle">오늘 2026-04-24</div>
+          </div>
+        </div>
+        <div class="timeline">
+          <div class="timeline-event danger">
+            <div class="timeline-time">08:55</div>
+            <div class="timeline-content">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
+                <span class="severity-badge danger">위험</span>
+                <span style="font-weight:700;">PH-007 혼합공정 pH</span>
+              </div>
+              <div style="font-size:12px; color:#64748b;">pH 4.1 (정상범위 4.5-5.5) · AI 신뢰도 87%</div>
+              <div style="font-size:12px; color:#dc2626; margin-top:4px; font-weight:600;">처리 중</div>
+            </div>
+          </div>
+          <div class="timeline-event danger">
+            <div class="timeline-time">08:35</div>
+            <div class="timeline-content">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
+                <span class="severity-badge danger">위험</span>
+                <span style="font-weight:700;">TEMP-003 숙성실 온도</span>
+              </div>
+              <div style="font-size:12px; color:#64748b;">8.2°C (정상범위 2-7°C) · AI 신뢰도 94%</div>
+              <div style="font-size:12px; color:#dc2626; margin-top:4px; font-weight:600;">처리 중</div>
+            </div>
+          </div>
+          <div class="timeline-event warning">
+            <div class="timeline-time">08:25</div>
+            <div class="timeline-content">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
+                <span class="severity-badge warning">경고</span>
+                <span style="font-weight:700;">TEMP-003 숙성실 온도</span>
+              </div>
+              <div style="font-size:12px; color:#64748b;">7.3°C — 경고 임계치 도달 (7°C 초과)</div>
+            </div>
+          </div>
+          <div class="timeline-event resolved">
+            <div class="timeline-time">07:23</div>
+            <div class="timeline-content">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
+                <span class="severity-badge resolved">해결됨</span>
+                <span style="font-weight:700;">PH-002 절임조 2호 pH</span>
+              </div>
+              <div style="font-size:12px; color:#64748b;">pH 5.8 초과 · 07:45 고춧가루 투입량 조정 후 해결</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 히트맵 -->
+      <div class="chart-card">
+        <div class="chart-card-header">
+          <div>
+            <div class="chart-card-title">이상 유형 히트맵</div>
+            <div class="chart-card-subtitle">시간대 × 설비 · 오늘 기준 이상 발생 건수</div>
+          </div>
+        </div>
+        <div style="overflow-x:auto; margin-top:8px;">
+          <table class="heatmap-table">
+            <thead>
+              <tr>
+                <th style="text-align:left; min-width:80px;">설비</th>
+                <th>06-08시</th>
+                <th>08-10시</th>
+                <th>10-12시</th>
+                <th>12-14시</th>
+                <th>14-16시</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="font-weight:600; font-size:13px; padding:8px;">세척기</td>
+                <td class="heatmap-cell heat-0">—</td>
+                <td class="heatmap-cell heat-0">—</td>
+                <td class="heatmap-cell heat-0">—</td>
+                <td class="heatmap-cell heat-0">—</td>
+                <td class="heatmap-cell heat-0">—</td>
+              </tr>
+              <tr>
+                <td style="font-weight:600; font-size:13px; padding:8px;">절임조</td>
+                <td class="heatmap-cell heat-1">1</td>
+                <td class="heatmap-cell heat-0">—</td>
+                <td class="heatmap-cell heat-0">—</td>
+                <td class="heatmap-cell heat-1">1</td>
+                <td class="heatmap-cell heat-0">—</td>
+              </tr>
+              <tr>
+                <td style="font-weight:600; font-size:13px; padding:8px;">혼합기</td>
+                <td class="heatmap-cell heat-0">—</td>
+                <td class="heatmap-cell heat-1">1</td>
+                <td class="heatmap-cell heat-1">1</td>
+                <td class="heatmap-cell heat-0">—</td>
+                <td class="heatmap-cell heat-0">—</td>
+              </tr>
+              <tr>
+                <td style="font-weight:600; font-size:13px; padding:8px;">포장기</td>
+                <td class="heatmap-cell heat-0">—</td>
+                <td class="heatmap-cell heat-0">—</td>
+                <td class="heatmap-cell heat-0">—</td>
+                <td class="heatmap-cell heat-0">—</td>
+                <td class="heatmap-cell heat-0">—</td>
+              </tr>
+              <tr>
+                <td style="font-weight:600; font-size:13px; padding:8px;">숙성실</td>
+                <td class="heatmap-cell heat-0">—</td>
+                <td class="heatmap-cell heat-2">2</td>
+                <td class="heatmap-cell heat-0">—</td>
+                <td class="heatmap-cell heat-0">—</td>
+                <td class="heatmap-cell heat-0">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="display:flex; gap:12px; align-items:center; margin-top:16px; font-size:12px; color:#64748b;">
+          <span>발생 건수:</span>
+          <span style="background:#f8fafc; border:1px solid #e2e8f0; padding:2px 8px; border-radius:4px;">— 0건</span>
+          <span style="background:#fef9c3; padding:2px 8px; border-radius:4px; color:#92400e;">1건</span>
+          <span style="background:#fde68a; padding:2px 8px; border-radius:4px; color:#78350f;">2건</span>
+          <span style="background:#fca5a5; padding:2px 8px; border-radius:4px; color:#7f1d1d;">3+건</span>
+        </div>
+        <div style="margin-top:16px; padding:12px; background:#f8fafc; border-radius:8px; font-size:12px; color:#64748b;">
+          <div style="font-weight:600; color:#1e293b; margin-bottom:4px;">Recharts 구현: Custom SVG + ResponsiveContainer</div>
+          <div>데이터 출처: InfluxDB aggregated query (시간대 x 설비 그룹화)</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  Chart.defaults.font.family = "'Pretendard','Noto Sans KR', sans-serif";
+
+  // ===== 센서 실시간 라인 차트 (정상범위 밴드 표시) =====
+  const ctx = document.getElementById('sensorLineChart').getContext('2d');
+
+  const labels = ['08:00','08:05','08:10','08:15','08:20','08:25','08:30','08:35','08:40','08:45','08:50','08:55'];
+  const values = [5.2, 5.4, 5.8, 6.2, 6.8, 7.3, 7.9, 8.1, 8.2, 8.0, 7.8, 7.5];
+  const normalMax = Array(12).fill(7);
+  const normalMin = Array(12).fill(2);
+  const warningMax = Array(12).fill(9);
+
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels,
+      datasets: [
+        // 경고 상한선 (채우기용 보조)
+        {
+          label: '경고 상한(9°C)',
+          data: warningMax,
+          borderColor: 'transparent',
+          backgroundColor: 'rgba(245,158,11,0.08)',
+          fill: '+1',
+          pointRadius: 0,
+          borderWidth: 0
+        },
+        // 정상 상한선
+        {
+          label: '정상 상한(7°C)',
+          data: normalMax,
+          borderColor: '#22c55e',
+          borderWidth: 1.5,
+          borderDash: [4, 3],
+          backgroundColor: 'rgba(34,197,94,0.08)',
+          fill: '+1',
+          pointRadius: 0
+        },
+        // 정상 하한선
+        {
+          label: '정상 하한(2°C)',
+          data: normalMin,
+          borderColor: '#22c55e',
+          borderWidth: 1.5,
+          borderDash: [4, 3],
+          backgroundColor: 'transparent',
+          pointRadius: 0
+        },
+        // 실제 센서 값
+        {
+          label: '온도',
+          data: values,
+          borderColor: '#3b82f6',
+          borderWidth: 2.5,
+          pointRadius: values.map((v, i) => i >= 7 ? 6 : 3),
+          pointBackgroundColor: values.map(v => v > 7 ? '#ef4444' : v > 9 ? '#7f1d1d' : '#3b82f6'),
+          tension: 0.3,
+          fill: false,
+          order: 0
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: ctx => {
+              if (ctx.datasetIndex === 3) {
+                const v = ctx.parsed.y;
+                const status = v > 7 ? ' (이상!)' : v > 6 ? ' (경고)' : ' (정상)';
+                return '온도: ' + v + '°C' + status;
+              }
+              return null;
+            }
+          },
+          filter: item => item.datasetIndex === 3
+        }
+      },
+      scales: {
+        y: {
+          min: 0, max: 12,
+          title: { display: true, text: '온도 (°C)', font: { size: 11 }, color: '#94a3b8' },
+          grid: { color: '#f1f5f9' }
+        },
+        x: {
+          grid: { display: false },
+          ticks: { maxRotation: 0 }
+        }
+      }
+    }
+  });
+</script>
+</body>
+</html>

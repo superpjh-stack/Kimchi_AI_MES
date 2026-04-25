@@ -1,0 +1,3175 @@
+{
+  "version": "2.0",
+  "lastUpdated": "2026-04-25T06:54:43.174Z",
+  "activeFeatures": [
+    "scripts",
+    "config",
+    "backend",
+    "middlewares",
+    "frontend",
+    "auth",
+    "ai-service",
+    "users",
+    "stores",
+    "schemas",
+    "master",
+    "v1",
+    "ui",
+    "incoming",
+    "api",
+    "inventory",
+    "production",
+    "quality",
+    "charts",
+    "shipment",
+    "dashboard",
+    "layout",
+    "ai",
+    "(auth)",
+    "alerts",
+    "login",
+    "(mes)",
+    "reports",
+    "db",
+    "[id]",
+    "ai-monitor",
+    "admin",
+    "inspection",
+    "lot",
+    "adjust",
+    "alert",
+    "fermentation",
+    "sensor",
+    "schedule",
+    "order",
+    "label",
+    "history",
+    "result",
+    "process",
+    "haccp",
+    "roles",
+    "system",
+    "logs",
+    "items",
+    "suppliers",
+    "processes",
+    "units",
+    "influx",
+    "export",
+    "import",
+    "anomaly",
+    "chat",
+    "goals",
+    "monthly",
+    "kpi",
+    "ai-agent",
+    "data-hub",
+    "audit-log",
+    "settings",
+    "report"
+  ],
+  "primaryFeature": "scripts",
+  "features": {
+    "scripts": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-24T01:22:13.995Z",
+        "lastUpdated": "2026-04-24T01:27:03.653Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\mockup\\scripts\\charts-spec.js"
+    },
+    "config": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-24T02:06:26.560Z",
+        "lastUpdated": "2026-04-25T04:33:43.880Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\backend\\src\\config\\env.ts"
+    },
+    "backend": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-24T02:06:54.499Z",
+        "lastUpdated": "2026-04-25T04:34:39.494Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\backend\\src\\services\\notification.ts"
+    },
+    "middlewares": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-24T02:07:20.857Z",
+        "lastUpdated": "2026-04-24T23:49:00.319Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\backend\\src\\middlewares\\auth.ts"
+    },
+    "frontend": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-24T02:07:39.859Z",
+        "lastUpdated": "2026-04-25T06:51:41.898Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\lib\\api-client.ts"
+    },
+    "auth": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-24T02:08:08.249Z",
+        "lastUpdated": "2026-04-24T05:28:17.577Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\backend\\src\\api\\v1\\auth\\auth.repository.ts"
+    },
+    "ai-service": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-24T02:08:09.804Z",
+        "lastUpdated": "2026-04-25T05:57:12.608Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\ai-service\\app\\main.py"
+    },
+    "users": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-24T02:09:06.110Z",
+        "lastUpdated": "2026-04-25T02:33:02.599Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\app\\(mes)\\admin\\users\\page.tsx"
+    },
+    "stores": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-24T02:09:11.797Z",
+        "lastUpdated": "2026-04-25T04:53:14.668Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\stores\\useAuthStore.ts"
+    },
+    "schemas": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-24T02:09:21.504Z",
+        "lastUpdated": "2026-04-24T03:52:49.978Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\ai-service\\app\\schemas\\chat.py"
+    },
+    "master": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-24T02:10:09.921Z",
+        "lastUpdated": "2026-04-25T01:45:11.694Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\features\\master\\api.ts"
+    },
+    "v1": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-24T02:10:27.551Z",
+        "lastUpdated": "2026-04-25T05:57:04.511Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\ai-service\\app\\api\\v1\\quality.py"
+    },
+    "ui": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-24T02:10:42.747Z",
+        "lastUpdated": "2026-04-24T02:13:14.892Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\components\\ui\\empty-state.tsx"
+    },
+    "incoming": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-24T02:11:05.604Z",
+        "lastUpdated": "2026-04-25T06:54:24.192Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\app\\(mes)\\incoming\\page.tsx"
+    },
+    "api": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-24T02:11:22.816Z",
+        "lastUpdated": "2026-04-25T02:26:50.192Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\app\\(mes)\\data-hub\\api\\page.tsx"
+    },
+    "inventory": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-24T02:11:44.115Z",
+        "lastUpdated": "2026-04-25T06:54:20.033Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\app\\(mes)\\inventory\\page.tsx"
+    },
+    "production": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-24T02:12:32.653Z",
+        "lastUpdated": "2026-04-25T04:35:48.018Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\backend\\src\\api\\v1\\production\\production.validator.ts"
+    },
+    "quality": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-24T02:13:17.699Z",
+        "lastUpdated": "2026-04-25T06:54:38.645Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\app\\(mes)\\ai-agent\\quality\\page.tsx"
+    },
+    "charts": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-24T02:13:27.889Z",
+        "lastUpdated": "2026-04-24T02:14:23.507Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\components\\charts\\inventory-pie.tsx"
+    },
+    "shipment": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-24T02:14:06.367Z",
+        "lastUpdated": "2026-04-25T06:54:15.851Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\app\\(mes)\\shipment\\page.tsx"
+    },
+    "dashboard": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-24T02:14:38.567Z",
+        "lastUpdated": "2026-04-25T02:22:32.902Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\app\\(mes)\\kpi\\dashboard\\page.tsx"
+    },
+    "layout": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-24T02:14:55.126Z",
+        "lastUpdated": "2026-04-25T02:46:52.610Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\components\\layout\\sidebar.tsx"
+    },
+    "ai": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-24T02:15:20.206Z",
+        "lastUpdated": "2026-04-25T05:57:28.279Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\backend\\src\\api\\v1\\ai\\ai.service.ts"
+    },
+    "(auth)": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-24T02:15:42.959Z",
+        "lastUpdated": "2026-04-24T02:15:42.959Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\app\\(auth)\\layout.tsx"
+    },
+    "alerts": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-24T02:15:45.161Z",
+        "lastUpdated": "2026-04-25T04:34:24.041Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\backend\\src\\api\\v1\\alerts\\alerts.repository.ts"
+    },
+    "login": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-24T02:16:00.442Z",
+        "lastUpdated": "2026-04-25T04:54:04.886Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\app\\(auth)\\login\\page.tsx"
+    },
+    "(mes)": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-24T02:16:06.192Z",
+        "lastUpdated": "2026-04-24T02:16:06.192Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\app\\(mes)\\layout.tsx"
+    },
+    "reports": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-24T02:16:18.387Z",
+        "lastUpdated": "2026-04-25T02:23:45.591Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\app\\(mes)\\kpi\\reports\\page.tsx"
+    },
+    "db": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-24T02:17:12.826Z",
+        "lastUpdated": "2026-04-24T23:50:46.171Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\backend\\src\\db\\seed-dev.ts"
+    },
+    "[id]": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-24T02:19:24.759Z",
+        "lastUpdated": "2026-04-25T02:47:10.428Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\app\\(mes)\\fermentation\\lot\\[id]\\page.tsx"
+    },
+    "ai-monitor": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-24T02:22:40.496Z",
+        "lastUpdated": "2026-04-25T01:04:03.116Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\app\\(mes)\\ai-monitor\\page.tsx"
+    },
+    "admin": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-25T01:07:03.694Z",
+        "lastUpdated": "2026-04-25T04:54:15.501Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\app\\(mes)\\admin\\layout.tsx"
+    },
+    "inspection": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-25T01:07:11.912Z",
+        "lastUpdated": "2026-04-25T02:44:54.983Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\app\\(mes)\\incoming\\inspection\\page.tsx"
+    },
+    "lot": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-25T01:07:19.922Z",
+        "lastUpdated": "2026-04-25T02:43:55.176Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\app\\(mes)\\incoming\\lot\\page.tsx"
+    },
+    "adjust": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-25T01:07:27.865Z",
+        "lastUpdated": "2026-04-25T02:16:55.298Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\app\\(mes)\\inventory\\adjust\\page.tsx"
+    },
+    "alert": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-25T01:07:35.348Z",
+        "lastUpdated": "2026-04-25T02:17:25.898Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\app\\(mes)\\inventory\\alert\\page.tsx"
+    },
+    "fermentation": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-25T01:07:42.340Z",
+        "lastUpdated": "2026-04-25T02:17:24.825Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\app\\(mes)\\fermentation\\page.tsx"
+    },
+    "sensor": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-25T01:07:55.837Z",
+        "lastUpdated": "2026-04-25T02:20:21.717Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\app\\(mes)\\fermentation\\sensor\\page.tsx"
+    },
+    "schedule": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-25T01:08:01.593Z",
+        "lastUpdated": "2026-04-25T02:21:30.137Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\app\\(mes)\\fermentation\\schedule\\page.tsx"
+    },
+    "order": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-25T01:08:08.171Z",
+        "lastUpdated": "2026-04-25T06:54:29.283Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\app\\(mes)\\shipment\\order\\page.tsx"
+    },
+    "label": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-25T01:08:14.552Z",
+        "lastUpdated": "2026-04-25T02:19:50.675Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\app\\(mes)\\shipment\\label\\page.tsx"
+    },
+    "history": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-25T01:08:20.910Z",
+        "lastUpdated": "2026-04-25T06:54:33.830Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\app\\(mes)\\shipment\\history\\page.tsx"
+    },
+    "result": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-25T01:08:33.338Z",
+        "lastUpdated": "2026-04-25T02:21:09.789Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\app\\(mes)\\production\\result\\page.tsx"
+    },
+    "process": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-25T01:08:39.750Z",
+        "lastUpdated": "2026-04-25T02:23:05.773Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\app\\(mes)\\production\\process\\page.tsx"
+    },
+    "haccp": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-25T01:08:46.194Z",
+        "lastUpdated": "2026-04-25T02:42:37.442Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\app\\(mes)\\quality\\haccp\\page.tsx"
+    },
+    "roles": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-25T01:08:58.903Z",
+        "lastUpdated": "2026-04-25T02:21:06.552Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\app\\(mes)\\admin\\roles\\page.tsx"
+    },
+    "system": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-25T01:09:05.273Z",
+        "lastUpdated": "2026-04-25T02:21:56.368Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\app\\(mes)\\admin\\system\\page.tsx"
+    },
+    "logs": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-25T01:09:12.276Z",
+        "lastUpdated": "2026-04-25T06:54:43.174Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\app\\(mes)\\ai-agent\\logs\\page.tsx"
+    },
+    "items": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-25T01:09:19.194Z",
+        "lastUpdated": "2026-04-25T02:23:17.230Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\app\\(mes)\\master\\items\\page.tsx"
+    },
+    "suppliers": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-25T01:09:25.508Z",
+        "lastUpdated": "2026-04-25T02:23:55.036Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\app\\(mes)\\master\\suppliers\\page.tsx"
+    },
+    "processes": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-25T01:09:31.829Z",
+        "lastUpdated": "2026-04-25T02:27:28.055Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\app\\(mes)\\master\\processes\\page.tsx"
+    },
+    "units": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-25T01:09:38.785Z",
+        "lastUpdated": "2026-04-25T02:27:51.425Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\app\\(mes)\\master\\units\\page.tsx"
+    },
+    "influx": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-25T01:09:45.072Z",
+        "lastUpdated": "2026-04-25T02:28:13.359Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\app\\(mes)\\data-hub\\influx\\page.tsx"
+    },
+    "export": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-25T01:09:51.110Z",
+        "lastUpdated": "2026-04-25T02:25:29.062Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\app\\(mes)\\data-hub\\export\\page.tsx"
+    },
+    "import": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-25T01:09:57.620Z",
+        "lastUpdated": "2026-04-25T02:26:14.836Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\app\\(mes)\\data-hub\\import\\page.tsx"
+    },
+    "anomaly": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-25T01:10:11.779Z",
+        "lastUpdated": "2026-04-25T06:53:41.846Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\app\\(mes)\\ai-agent\\anomaly\\page.tsx"
+    },
+    "chat": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-25T01:10:31.828Z",
+        "lastUpdated": "2026-04-25T02:22:58.965Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\app\\(mes)\\ai-agent\\chat\\page.tsx"
+    },
+    "goals": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-25T01:10:51.729Z",
+        "lastUpdated": "2026-04-25T02:28:14.381Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\app\\(mes)\\kpi\\goals\\page.tsx"
+    },
+    "monthly": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-25T01:11:07.588Z",
+        "lastUpdated": "2026-04-25T02:24:22.813Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\app\\(mes)\\kpi\\monthly\\page.tsx"
+    },
+    "kpi": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-25T01:45:19.926Z",
+        "lastUpdated": "2026-04-25T01:45:19.926Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\features\\kpi\\api.ts"
+    },
+    "ai-agent": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-25T01:45:33.307Z",
+        "lastUpdated": "2026-04-25T01:45:33.307Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\features\\ai-agent\\api.ts"
+    },
+    "data-hub": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-25T01:45:40.857Z",
+        "lastUpdated": "2026-04-25T01:45:40.857Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\features\\data-hub\\api.ts"
+    },
+    "audit-log": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-25T02:46:34.424Z",
+        "lastUpdated": "2026-04-25T02:46:34.424Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\app\\(mes)\\admin\\audit-log\\page.tsx"
+    },
+    "settings": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-25T02:46:35.668Z",
+        "lastUpdated": "2026-04-25T02:46:35.668Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\app\\(mes)\\admin\\settings\\page.tsx"
+    },
+    "report": {
+      "phase": "do",
+      "phaseNumber": 3,
+      "matchRate": null,
+      "iterationCount": 0,
+      "requirements": [],
+      "documents": {},
+      "timestamps": {
+        "started": "2026-04-25T02:46:36.914Z",
+        "lastUpdated": "2026-04-25T02:46:36.914Z"
+      },
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\app\\(mes)\\kpi\\report\\page.tsx"
+    }
+  },
+  "pipeline": {
+    "currentPhase": 1,
+    "level": "Dynamic",
+    "phaseHistory": []
+  },
+  "session": {
+    "startedAt": "2026-04-24T00:56:39.883Z",
+    "onboardingCompleted": false,
+    "lastActivity": "2026-04-25T06:54:43.174Z"
+  },
+  "history": [
+    {
+      "timestamp": "2026-04-24T01:22:13.995Z",
+      "feature": "scripts",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T01:27:03.653Z",
+      "feature": "scripts",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:06:26.560Z",
+      "feature": "config",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:06:34.591Z",
+      "feature": "config",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:06:42.515Z",
+      "feature": "config",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:06:50.722Z",
+      "feature": "config",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:06:54.499Z",
+      "feature": "backend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:07:05.102Z",
+      "feature": "backend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:07:13.386Z",
+      "feature": "backend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:07:20.857Z",
+      "feature": "middlewares",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:07:26.217Z",
+      "feature": "middlewares",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:07:32.711Z",
+      "feature": "middlewares",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:07:37.457Z",
+      "feature": "middlewares",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:07:39.859Z",
+      "feature": "frontend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:07:43.362Z",
+      "feature": "middlewares",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:07:48.476Z",
+      "feature": "middlewares",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:07:52.042Z",
+      "feature": "frontend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:07:55.504Z",
+      "feature": "frontend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:08:03.270Z",
+      "feature": "backend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:08:08.249Z",
+      "feature": "auth",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:08:09.804Z",
+      "feature": "ai-service",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:08:19.147Z",
+      "feature": "auth",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:08:33.887Z",
+      "feature": "auth",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:08:36.727Z",
+      "feature": "ai-service",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:08:43.342Z",
+      "feature": "auth",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:08:49.046Z",
+      "feature": "auth",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:09:04.702Z",
+      "feature": "frontend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:09:06.110Z",
+      "feature": "users",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:09:09.511Z",
+      "feature": "ai-service",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:09:11.797Z",
+      "feature": "stores",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:09:13.071Z",
+      "feature": "ai-service",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:09:16.318Z",
+      "feature": "users",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:09:20.646Z",
+      "feature": "stores",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:09:21.504Z",
+      "feature": "schemas",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:09:27.253Z",
+      "feature": "users",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:09:30.644Z",
+      "feature": "schemas",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:09:31.684Z",
+      "feature": "stores",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:09:33.932Z",
+      "feature": "users",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:09:35.860Z",
+      "feature": "schemas",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:09:46.601Z",
+      "feature": "frontend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:09:53.659Z",
+      "feature": "frontend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:09:53.727Z",
+      "feature": "ai-service",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:09:57.175Z",
+      "feature": "ai-service",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:10:09.921Z",
+      "feature": "master",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:10:10.308Z",
+      "feature": "ai-service",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:10:10.717Z",
+      "feature": "frontend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:10:16.482Z",
+      "feature": "frontend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:10:26.819Z",
+      "feature": "master",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:10:27.551Z",
+      "feature": "v1",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:10:29.346Z",
+      "feature": "frontend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:10:36.210Z",
+      "feature": "master",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:10:41.136Z",
+      "feature": "v1",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:10:42.747Z",
+      "feature": "ui",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:10:51.797Z",
+      "feature": "v1",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:10:58.346Z",
+      "feature": "ui",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:11:05.604Z",
+      "feature": "incoming",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:11:12.849Z",
+      "feature": "v1",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:11:14.694Z",
+      "feature": "incoming",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:11:19.220Z",
+      "feature": "v1",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:11:20.193Z",
+      "feature": "ui",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:11:22.816Z",
+      "feature": "api",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:11:24.684Z",
+      "feature": "incoming",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:11:29.759Z",
+      "feature": "incoming",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:11:34.675Z",
+      "feature": "ui",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:11:39.622Z",
+      "feature": "ai-service",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:11:43.081Z",
+      "feature": "ai-service",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:11:44.115Z",
+      "feature": "inventory",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:11:46.708Z",
+      "feature": "ui",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:11:50.775Z",
+      "feature": "inventory",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:11:58.721Z",
+      "feature": "inventory",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:12:01.972Z",
+      "feature": "ui",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:12:03.620Z",
+      "feature": "inventory",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:12:12.634Z",
+      "feature": "ui",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:12:31.625Z",
+      "feature": "ui",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:12:32.653Z",
+      "feature": "production",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:12:42.276Z",
+      "feature": "production",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:12:44.910Z",
+      "feature": "ui",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:12:51.876Z",
+      "feature": "production",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:12:57.099Z",
+      "feature": "production",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:13:00.375Z",
+      "feature": "ui",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:13:14.892Z",
+      "feature": "ui",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:13:17.700Z",
+      "feature": "quality",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:13:24.401Z",
+      "feature": "quality",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:13:27.889Z",
+      "feature": "charts",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:13:32.760Z",
+      "feature": "quality",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:13:38.699Z",
+      "feature": "quality",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:13:42.312Z",
+      "feature": "charts",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:13:55.151Z",
+      "feature": "charts",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:14:06.233Z",
+      "feature": "charts",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:14:06.367Z",
+      "feature": "shipment",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:14:13.109Z",
+      "feature": "shipment",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:14:20.784Z",
+      "feature": "shipment",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:14:23.507Z",
+      "feature": "charts",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:14:25.635Z",
+      "feature": "shipment",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:14:38.567Z",
+      "feature": "dashboard",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:14:45.906Z",
+      "feature": "dashboard",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:14:50.370Z",
+      "feature": "dashboard",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:14:55.126Z",
+      "feature": "layout",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:15:19.935Z",
+      "feature": "layout",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:15:20.206Z",
+      "feature": "ai",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:15:27.590Z",
+      "feature": "ai",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:15:30.108Z",
+      "feature": "layout",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:15:31.817Z",
+      "feature": "ai",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:15:37.280Z",
+      "feature": "frontend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:15:42.959Z",
+      "feature": "(auth)",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:15:45.161Z",
+      "feature": "alerts",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:15:53.496Z",
+      "feature": "alerts",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:15:57.673Z",
+      "feature": "alerts",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:16:00.442Z",
+      "feature": "login",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:16:06.192Z",
+      "feature": "(mes)",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:16:15.734Z",
+      "feature": "auth",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:16:18.387Z",
+      "feature": "reports",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:16:25.665Z",
+      "feature": "dashboard",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:16:26.379Z",
+      "feature": "reports",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:16:30.518Z",
+      "feature": "reports",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:16:37.680Z",
+      "feature": "v1",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:16:42.267Z",
+      "feature": "incoming",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:16:49.948Z",
+      "feature": "backend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:16:53.285Z",
+      "feature": "inventory",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:17:00.796Z",
+      "feature": "backend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:17:07.794Z",
+      "feature": "production",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:17:12.826Z",
+      "feature": "db",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:17:21.822Z",
+      "feature": "quality",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:17:28.327Z",
+      "feature": "users",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:17:31.748Z",
+      "feature": "master",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:17:36.042Z",
+      "feature": "shipment",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:17:48.824Z",
+      "feature": "ai",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:18:08.491Z",
+      "feature": "auth",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:18:12.494Z",
+      "feature": "auth",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:18:23.287Z",
+      "feature": "dashboard",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:18:49.143Z",
+      "feature": "incoming",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:19:24.759Z",
+      "feature": "[id]",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:19:57.546Z",
+      "feature": "inventory",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:20:32.322Z",
+      "feature": "production",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:21:16.764Z",
+      "feature": "quality",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:21:45.076Z",
+      "feature": "shipment",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:22:40.496Z",
+      "feature": "ai-monitor",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:23:38.932Z",
+      "feature": "reports",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:23:43.499Z",
+      "feature": "frontend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:23:50.143Z",
+      "feature": "frontend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T02:24:28.561Z",
+      "feature": "reports",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T03:52:43.198Z",
+      "feature": "ai-service",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T03:52:49.978Z",
+      "feature": "schemas",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T03:54:24.248Z",
+      "feature": "ai-service",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T03:54:34.488Z",
+      "feature": "v1",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T03:54:41.113Z",
+      "feature": "ai-service",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T03:54:46.450Z",
+      "feature": "ai-service",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T03:54:51.865Z",
+      "feature": "ai-service",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T03:55:04.859Z",
+      "feature": "v1",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T03:56:14.610Z",
+      "feature": "users",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T03:56:31.226Z",
+      "feature": "master",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T03:56:43.520Z",
+      "feature": "incoming",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T03:56:48.943Z",
+      "feature": "inventory",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T03:56:58.455Z",
+      "feature": "production",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T03:57:06.757Z",
+      "feature": "quality",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T03:57:14.714Z",
+      "feature": "shipment",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T03:57:20.537Z",
+      "feature": "alerts",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T03:57:26.584Z",
+      "feature": "reports",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T03:57:34.602Z",
+      "feature": "ai",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T03:58:06.611Z",
+      "feature": "users",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T03:58:20.399Z",
+      "feature": "master",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T03:58:28.340Z",
+      "feature": "incoming",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T03:58:34.237Z",
+      "feature": "inventory",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T03:58:42.568Z",
+      "feature": "production",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T03:58:52.416Z",
+      "feature": "quality",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T03:58:56.892Z",
+      "feature": "shipment",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T03:59:01.699Z",
+      "feature": "alerts",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T03:59:07.534Z",
+      "feature": "ai",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T03:59:15.492Z",
+      "feature": "users",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T03:59:48.561Z",
+      "feature": "master",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T04:00:13.591Z",
+      "feature": "master",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T04:00:53.132Z",
+      "feature": "config",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T04:01:18.333Z",
+      "feature": "backend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T04:01:39.557Z",
+      "feature": "backend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T04:01:48.065Z",
+      "feature": "backend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T04:01:52.623Z",
+      "feature": "backend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T04:01:57.000Z",
+      "feature": "backend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T05:02:04.444Z",
+      "feature": "config",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T05:02:10.381Z",
+      "feature": "backend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T05:02:15.478Z",
+      "feature": "backend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T05:28:10.148Z",
+      "feature": "auth",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T05:28:17.577Z",
+      "feature": "auth",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T05:28:23.429Z",
+      "feature": "users",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T05:28:33.886Z",
+      "feature": "users",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T05:29:01.799Z",
+      "feature": "users",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T05:29:12.278Z",
+      "feature": "users",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T05:29:16.864Z",
+      "feature": "users",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T07:38:09.375Z",
+      "feature": "master",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T07:38:17.780Z",
+      "feature": "middlewares",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T07:48:50.498Z",
+      "feature": "master",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T07:48:54.472Z",
+      "feature": "master",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T07:48:58.651Z",
+      "feature": "master",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T07:49:06.637Z",
+      "feature": "master",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T07:49:16.160Z",
+      "feature": "master",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T07:49:23.518Z",
+      "feature": "master",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T07:49:29.009Z",
+      "feature": "master",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T07:49:35.346Z",
+      "feature": "master",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T15:38:58.977Z",
+      "feature": "config",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T15:50:18.203Z",
+      "feature": "db",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T15:50:28.881Z",
+      "feature": "backend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T15:50:44.754Z",
+      "feature": "db",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T15:51:00.221Z",
+      "feature": "db",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T15:51:10.329Z",
+      "feature": "db",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T15:52:40.466Z",
+      "feature": "db",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T23:49:00.319Z",
+      "feature": "middlewares",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T23:50:32.185Z",
+      "feature": "db",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T23:50:35.686Z",
+      "feature": "db",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-24T23:50:46.171Z",
+      "feature": "db",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T00:08:12.777Z",
+      "feature": "login",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T01:03:48.228Z",
+      "feature": "layout",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T01:04:03.116Z",
+      "feature": "ai-monitor",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T01:04:07.672Z",
+      "feature": "reports",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T01:06:45.436Z",
+      "feature": "frontend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T01:07:03.694Z",
+      "feature": "admin",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T01:07:11.912Z",
+      "feature": "inspection",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T01:07:19.922Z",
+      "feature": "lot",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T01:07:27.865Z",
+      "feature": "adjust",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T01:07:35.348Z",
+      "feature": "alert",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T01:07:42.340Z",
+      "feature": "fermentation",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T01:07:48.669Z",
+      "feature": "lot",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T01:07:55.837Z",
+      "feature": "sensor",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T01:08:01.593Z",
+      "feature": "schedule",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T01:08:08.171Z",
+      "feature": "order",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T01:08:14.552Z",
+      "feature": "label",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T01:08:20.910Z",
+      "feature": "history",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T01:08:27.140Z",
+      "feature": "order",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T01:08:33.338Z",
+      "feature": "result",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T01:08:39.750Z",
+      "feature": "process",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T01:08:46.194Z",
+      "feature": "haccp",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T01:08:52.557Z",
+      "feature": "users",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T01:08:58.903Z",
+      "feature": "roles",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T01:09:05.273Z",
+      "feature": "system",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T01:09:12.276Z",
+      "feature": "logs",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T01:09:19.194Z",
+      "feature": "items",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T01:09:25.508Z",
+      "feature": "suppliers",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T01:09:31.829Z",
+      "feature": "processes",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T01:09:38.785Z",
+      "feature": "units",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T01:09:45.072Z",
+      "feature": "influx",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T01:09:51.110Z",
+      "feature": "export",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T01:09:57.620Z",
+      "feature": "import",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T01:10:04.087Z",
+      "feature": "api",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T01:10:11.779Z",
+      "feature": "anomaly",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T01:10:19.132Z",
+      "feature": "quality",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T01:10:25.226Z",
+      "feature": "production",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T01:10:31.828Z",
+      "feature": "chat",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T01:10:37.616Z",
+      "feature": "logs",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T01:10:44.381Z",
+      "feature": "dashboard",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T01:10:51.729Z",
+      "feature": "goals",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T01:11:01.578Z",
+      "feature": "reports",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T01:11:07.588Z",
+      "feature": "monthly",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T01:23:28.390Z",
+      "feature": "layout",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T01:23:36.194Z",
+      "feature": "layout",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T01:23:44.888Z",
+      "feature": "layout",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T01:23:53.462Z",
+      "feature": "layout",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T01:44:31.778Z",
+      "feature": "frontend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T01:44:45.273Z",
+      "feature": "fermentation",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T01:44:57.035Z",
+      "feature": "admin",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T01:45:11.694Z",
+      "feature": "master",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T01:45:19.926Z",
+      "feature": "kpi",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T01:45:33.307Z",
+      "feature": "ai-agent",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T01:45:40.857Z",
+      "feature": "data-hub",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:15:51.912Z",
+      "feature": "inspection",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:16:18.320Z",
+      "feature": "lot",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:16:55.298Z",
+      "feature": "adjust",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:17:24.825Z",
+      "feature": "fermentation",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:17:25.898Z",
+      "feature": "alert",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:18:07.995Z",
+      "feature": "order",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:19:28.622Z",
+      "feature": "lot",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:19:50.675Z",
+      "feature": "label",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:20:07.124Z",
+      "feature": "users",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:20:21.717Z",
+      "feature": "sensor",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:20:22.514Z",
+      "feature": "order",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:20:34.840Z",
+      "feature": "history",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:21:06.552Z",
+      "feature": "roles",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:21:09.789Z",
+      "feature": "result",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:21:21.993Z",
+      "feature": "anomaly",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:21:30.137Z",
+      "feature": "schedule",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:21:50.757Z",
+      "feature": "process",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:21:53.535Z",
+      "feature": "quality",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:21:56.368Z",
+      "feature": "system",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:22:24.507Z",
+      "feature": "production",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:22:32.902Z",
+      "feature": "dashboard",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:22:32.972Z",
+      "feature": "logs",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:22:42.454Z",
+      "feature": "haccp",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:22:58.965Z",
+      "feature": "chat",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:22:59.888Z",
+      "feature": "process",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:23:02.539Z",
+      "feature": "goals",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:23:05.773Z",
+      "feature": "process",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:23:17.230Z",
+      "feature": "items",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:23:38.718Z",
+      "feature": "logs",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:23:45.591Z",
+      "feature": "reports",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:23:55.036Z",
+      "feature": "suppliers",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:24:22.813Z",
+      "feature": "monthly",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:24:59.838Z",
+      "feature": "influx",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:25:29.062Z",
+      "feature": "export",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:26:14.836Z",
+      "feature": "import",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:26:50.192Z",
+      "feature": "api",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:27:28.055Z",
+      "feature": "processes",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:27:51.425Z",
+      "feature": "units",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:28:13.359Z",
+      "feature": "influx",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:28:14.381Z",
+      "feature": "goals",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:31:33.287Z",
+      "feature": "frontend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:31:34.312Z",
+      "feature": "frontend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:31:39.669Z",
+      "feature": "logs",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:32:34.867Z",
+      "feature": "users",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:33:02.599Z",
+      "feature": "users",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:42:31.067Z",
+      "feature": "haccp",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:42:37.442Z",
+      "feature": "haccp",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:42:45.612Z",
+      "feature": "order",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:42:56.083Z",
+      "feature": "order",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:43:07.031Z",
+      "feature": "order",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:43:18.421Z",
+      "feature": "order",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:43:23.878Z",
+      "feature": "lot",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:43:28.575Z",
+      "feature": "lot",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:43:43.909Z",
+      "feature": "lot",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:43:49.129Z",
+      "feature": "lot",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:43:55.176Z",
+      "feature": "lot",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:43:59.991Z",
+      "feature": "inspection",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:44:05.541Z",
+      "feature": "inspection",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:44:16.407Z",
+      "feature": "inspection",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:44:23.468Z",
+      "feature": "inspection",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:44:36.612Z",
+      "feature": "inspection",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:44:54.983Z",
+      "feature": "inspection",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:45:54.442Z",
+      "feature": "[id]",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:46:34.424Z",
+      "feature": "audit-log",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:46:35.668Z",
+      "feature": "settings",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:46:36.914Z",
+      "feature": "report",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:46:48.661Z",
+      "feature": "layout",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:46:52.610Z",
+      "feature": "layout",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T02:47:10.428Z",
+      "feature": "[id]",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T04:33:24.653Z",
+      "feature": "config",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T04:33:32.088Z",
+      "feature": "config",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T04:33:39.362Z",
+      "feature": "config",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T04:33:43.880Z",
+      "feature": "config",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T04:34:24.041Z",
+      "feature": "alerts",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T04:34:39.494Z",
+      "feature": "backend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T04:35:26.672Z",
+      "feature": "production",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T04:35:48.018Z",
+      "feature": "production",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T04:36:33.023Z",
+      "feature": "shipment",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T04:37:13.093Z",
+      "feature": "quality",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T04:38:06.951Z",
+      "feature": "incoming",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T04:38:53.745Z",
+      "feature": "inventory",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T04:44:57.668Z",
+      "feature": "frontend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T04:53:14.668Z",
+      "feature": "stores",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T04:53:40.956Z",
+      "feature": "frontend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T04:53:50.557Z",
+      "feature": "login",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T04:54:04.886Z",
+      "feature": "login",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T04:54:15.501Z",
+      "feature": "admin",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T04:54:28.667Z",
+      "feature": "anomaly",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T04:54:37.459Z",
+      "feature": "incoming",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T04:54:42.636Z",
+      "feature": "incoming",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T04:54:54.083Z",
+      "feature": "incoming",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T05:54:13.606Z",
+      "feature": "ai",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T05:54:45.381Z",
+      "feature": "ai",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T05:54:57.384Z",
+      "feature": "ai",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T05:55:03.965Z",
+      "feature": "ai",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T05:56:38.829Z",
+      "feature": "ai-service",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T05:56:43.039Z",
+      "feature": "ai-service",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T05:56:52.012Z",
+      "feature": "ai-service",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T05:57:04.511Z",
+      "feature": "v1",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T05:57:12.608Z",
+      "feature": "ai-service",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T05:57:18.895Z",
+      "feature": "ai",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T05:57:28.279Z",
+      "feature": "ai",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T06:51:33.201Z",
+      "feature": "frontend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T06:51:41.898Z",
+      "feature": "frontend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T06:53:41.846Z",
+      "feature": "anomaly",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T06:54:05.012Z",
+      "feature": "shipment",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T06:54:15.851Z",
+      "feature": "shipment",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T06:54:20.033Z",
+      "feature": "inventory",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T06:54:24.192Z",
+      "feature": "incoming",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T06:54:29.283Z",
+      "feature": "order",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T06:54:33.830Z",
+      "feature": "history",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T06:54:38.645Z",
+      "feature": "quality",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T06:54:43.174Z",
+      "feature": "logs",
+      "phase": "do",
+      "action": "updated"
+    }
+  ]
+}
