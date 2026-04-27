@@ -53,6 +53,10 @@ import {
   ChevronDown,
   LogOut,
   X,
+  SlidersHorizontal,
+  Eye,
+  EyeOff,
+  CheckCheck,
 } from 'lucide-react';
 import { twMerge } from 'tailwind-merge';
 import { useUiStore } from '@/stores/useUiStore';
@@ -212,14 +216,14 @@ const navGroups: NavGroup[] = [
 ];
 
 const roleLabels: Record<string, string> = {
-  ADMIN: '관리자',
-  MANAGER: '매니저',
+  EXECUTIVE: '경영진',
+  MANAGER: '공장장',
   QUALITY_MANAGER: '품질담당',
   OPERATOR: '작업자',
 };
 
 const roleBadgeVariants: Record<string, 'brand' | 'ai' | 'success' | 'default'> = {
-  ADMIN: 'brand',
+  EXECUTIVE: 'brand',
   MANAGER: 'ai',
   QUALITY_MANAGER: 'success',
   OPERATOR: 'default',
@@ -234,14 +238,17 @@ function buildInitialOpenState(pathname: string): Record<string, boolean> {
   return state;
 }
 
-export function Sidebar() {
+// ─── Sidebar inner content ────────────────────────────────────────────────────
+
+function SidebarContent({ onClose }: { onClose?: () => void }) {
   const pathname = usePathname();
-  const { sidebarCollapsed, sidebarMobileOpen, setMobileSidebarOpen } = useUiStore();
+  const { hiddenGroups, toggleGroupVisibility } = useUiStore();
   const { user, logout, isAdmin } = useAuth();
 
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>(() =>
     buildInitialOpenState(pathname)
   );
+  const [isEditMode, setIsEditMode] = useState(false);
 
   useEffect(() => {
     setOpenGroups((prev) => {
@@ -255,15 +262,22 @@ export function Sidebar() {
   }, [pathname]);
 
   const toggleGroup = (id: string) => {
+    if (isEditMode) return;
     setOpenGroups((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
-  const visibleGroups = navGroups.filter((group) => {
+  // All groups the user has role access to
+  const eligibleGroups = navGroups.filter((group) => {
     if (group.adminOnly) return isAdmin();
     return true;
   });
 
-  const sidebarContent = (
+  // In edit mode show all eligible; otherwise filter out hidden ones
+  const displayedGroups = isEditMode
+    ? eligibleGroups
+    : eligibleGroups.filter((g) => !hiddenGroups.includes(g.id));
+
+  return (
     <aside className="flex flex-col h-full w-64 bg-white border-r border-gray-200">
       {/* Logo */}
       <div className="flex items-center px-4 h-16 border-b border-gray-100 flex-shrink-0">
@@ -281,10 +295,11 @@ export function Sidebar() {
       {/* Navigation */}
       <nav className="flex-1 overflow-y-auto py-2 px-2 scrollbar-thin">
         <ul className="space-y-0.5">
-          {visibleGroups.map((group) => {
+          {displayedGroups.map((group) => {
             const GroupIcon = group.icon;
             const isOpen = openGroups[group.id] ?? false;
             const hasActiveItem = group.items.some((item) => pathname.startsWith(item.href));
+            const isHidden = hiddenGroups.includes(group.id);
 
             return (
               <li key={group.id}>
@@ -293,7 +308,11 @@ export function Sidebar() {
                   onClick={() => toggleGroup(group.id)}
                   className={twMerge(
                     'w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-semibold uppercase tracking-wide transition-all duration-150 min-h-[36px]',
-                    hasActiveItem
+                    isEditMode
+                      ? isHidden
+                        ? 'text-gray-300 bg-gray-50/50'
+                        : 'text-gray-500 hover:bg-gray-50'
+                      : hasActiveItem
                       ? group.isAI
                         ? 'text-purple-600 bg-purple-50'
                         : 'text-brand bg-brand-50/60'
@@ -303,75 +322,135 @@ export function Sidebar() {
                 >
                   <GroupIcon className="h-4 w-4 flex-shrink-0" />
                   <span className="flex-1 text-left truncate">{group.label}</span>
-                  <ChevronDown
-                    className={twMerge(
-                      'h-3.5 w-3.5 flex-shrink-0 transition-transform duration-200',
-                      isOpen ? 'rotate-180' : ''
-                    )}
-                  />
+
+                  {isEditMode ? (
+                    /* Eye toggle in edit mode */
+                    <span
+                      role="button"
+                      tabIndex={0}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        toggleGroupVisibility(group.id);
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          toggleGroupVisibility(group.id);
+                        }
+                      }}
+                      className={twMerge(
+                        'p-1 rounded transition-colors',
+                        isHidden
+                          ? 'text-gray-300 hover:text-gray-500'
+                          : 'text-brand hover:text-brand/70'
+                      )}
+                      aria-label={isHidden ? '메뉴 표시' : '메뉴 숨기기'}
+                    >
+                      {isHidden ? (
+                        <EyeOff className="h-3.5 w-3.5" />
+                      ) : (
+                        <Eye className="h-3.5 w-3.5" />
+                      )}
+                    </span>
+                  ) : (
+                    <ChevronDown
+                      className={twMerge(
+                        'h-3.5 w-3.5 flex-shrink-0 transition-transform duration-200',
+                        isOpen ? 'rotate-180' : ''
+                      )}
+                    />
+                  )}
                 </button>
 
-                {/* Group items — animated accordion */}
-                <ul
-                  className={twMerge(
-                    'overflow-hidden transition-all duration-200 ease-in-out',
-                    isOpen ? 'max-h-96' : 'max-h-0'
-                  )}
-                >
-                  <div className="mt-0.5 ml-2 space-y-0.5 border-l border-gray-100 pl-2 pb-0.5">
-                    {group.items.map((item) => {
-                      const Icon = item.icon;
-                      const active = pathname.startsWith(item.href);
+                {/* Group items — animated accordion (hidden in edit mode) */}
+                {!isEditMode && (
+                  <ul
+                    className={twMerge(
+                      'overflow-hidden transition-all duration-200 ease-in-out',
+                      isOpen ? 'max-h-96' : 'max-h-0'
+                    )}
+                  >
+                    <div className="mt-0.5 ml-2 space-y-0.5 border-l border-gray-100 pl-2 pb-0.5">
+                      {group.items.map((item) => {
+                        const Icon = item.icon;
+                        const active = pathname.startsWith(item.href);
 
-                      return (
-                        <li key={item.href} className="list-none">
-                          <Link
-                            href={item.href}
-                            onClick={() => setMobileSidebarOpen(false)}
-                            className={twMerge(
-                              'flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-150 min-h-[40px]',
-                              active
-                                ? item.isAI
-                                  ? 'bg-purple-50 text-purple-700 border-l-[3px] border-purple-500 -ml-[3px] pl-[14px] rounded-l-none'
-                                  : 'bg-brand-50 text-brand border-l-[3px] border-brand -ml-[3px] pl-[14px] rounded-l-none'
-                                : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
-                            )}
-                          >
-                            <Icon
+                        return (
+                          <li key={item.href} className="list-none">
+                            <Link
+                              href={item.href}
+                              onClick={() => onClose?.()}
                               className={twMerge(
-                                'h-4 w-4 flex-shrink-0',
+                                'flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-150 min-h-[40px]',
                                 active
                                   ? item.isAI
-                                    ? 'text-purple-600'
-                                    : 'text-brand'
-                                  : 'text-gray-400'
+                                    ? 'bg-purple-50 text-purple-700 border-l-[3px] border-purple-500 -ml-[3px] pl-[14px] rounded-l-none'
+                                    : 'bg-brand-50 text-brand border-l-[3px] border-brand -ml-[3px] pl-[14px] rounded-l-none'
+                                  : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
                               )}
-                            />
-                            <span className="flex-1 truncate">{item.label}</span>
-                            {item.badge && (
-                              <span
+                            >
+                              <Icon
                                 className={twMerge(
-                                  'ml-auto text-[10px] px-1.5 py-0.5 rounded-full font-semibold',
-                                  item.badge.variant === 'ai'
-                                    ? 'bg-purple-100 text-purple-700'
-                                    : item.badge.variant === 'danger'
-                                    ? 'bg-red-100 text-red-700'
-                                    : 'bg-gray-100 text-gray-600'
+                                  'h-4 w-4 flex-shrink-0',
+                                  active
+                                    ? item.isAI
+                                      ? 'text-purple-600'
+                                      : 'text-brand'
+                                    : 'text-gray-400'
                                 )}
-                              >
-                                {item.badge.text}
-                              </span>
-                            )}
-                          </Link>
-                        </li>
-                      );
-                    })}
-                  </div>
-                </ul>
+                              />
+                              <span className="flex-1 truncate">{item.label}</span>
+                              {item.badge && (
+                                <span
+                                  className={twMerge(
+                                    'ml-auto text-[10px] px-1.5 py-0.5 rounded-full font-semibold',
+                                    item.badge.variant === 'ai'
+                                      ? 'bg-purple-100 text-purple-700'
+                                      : item.badge.variant === 'danger'
+                                      ? 'bg-red-100 text-red-700'
+                                      : 'bg-gray-100 text-gray-600'
+                                  )}
+                                >
+                                  {item.badge.text}
+                                </span>
+                              )}
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </div>
+                  </ul>
+                )}
               </li>
             );
           })}
         </ul>
+
+        {/* Edit mode toggle */}
+        <div className="mt-3 px-1">
+          <button
+            onClick={() => setIsEditMode((v) => !v)}
+            className={twMerge(
+              'w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium transition-colors',
+              isEditMode
+                ? 'bg-brand text-white'
+                : 'text-gray-400 hover:text-gray-600 hover:bg-gray-50'
+            )}
+          >
+            {isEditMode ? (
+              <>
+                <CheckCheck className="h-3.5 w-3.5" />
+                <span>메뉴 설정 완료</span>
+              </>
+            ) : (
+              <>
+                <SlidersHorizontal className="h-3.5 w-3.5" />
+                <span>메뉴 설정</span>
+              </>
+            )}
+          </button>
+        </div>
       </nav>
 
       {/* User info */}
@@ -402,17 +481,23 @@ export function Sidebar() {
       </div>
     </aside>
   );
+}
+
+// ─── Sidebar wrapper ──────────────────────────────────────────────────────────
+
+export function Sidebar() {
+  const { sidebarCollapsed, sidebarMobileOpen, setMobileSidebarOpen } = useUiStore();
 
   return (
     <>
-      {/* Desktop sidebar — fixed, slides via translateX */}
+      {/* Desktop sidebar — flex child, slides by width */}
       <div
         className={twMerge(
-          'fixed inset-y-0 left-0 z-30 hidden lg:flex transition-transform duration-300 ease-in-out',
-          sidebarCollapsed ? '-translate-x-full' : 'translate-x-0'
+          'hidden lg:block flex-shrink-0 transition-all duration-300 ease-in-out overflow-hidden',
+          sidebarCollapsed ? 'w-0' : 'w-64'
         )}
       >
-        {sidebarContent}
+        <SidebarContent />
       </div>
 
       {/* Mobile backdrop */}
@@ -426,15 +511,15 @@ export function Sidebar() {
         <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" />
       </div>
 
-      {/* Mobile sidebar */}
+      {/* Mobile sidebar — overlay with translateX */}
       <div
         className={twMerge(
-          'fixed inset-y-0 left-0 z-50 flex lg:hidden transition-transform duration-300 ease-in-out',
+          'fixed inset-y-0 left-0 z-50 lg:hidden transition-transform duration-300 ease-in-out',
           sidebarMobileOpen ? 'translate-x-0' : '-translate-x-full'
         )}
       >
-        <div className="relative w-64">
-          {sidebarContent}
+        <div className="relative">
+          <SidebarContent onClose={() => setMobileSidebarOpen(false)} />
           <button
             className="absolute right-3 top-4 p-1.5 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100"
             onClick={() => setMobileSidebarOpen(false)}

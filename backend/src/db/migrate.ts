@@ -16,6 +16,9 @@ const clientConfig = process.env.DATABASE_URL
 const MIGRATION_FILES = [
   'V1__init_schema.sql',
   'V2__seed_master_data.sql',
+  'V3__seed_dev_data.sql',
+  'V4__seed_test_data.sql',
+  'V5__ai_tables.sql',
 ];
 
 const migrationsDir = path.resolve(__dirname, '../../../database/migrations');

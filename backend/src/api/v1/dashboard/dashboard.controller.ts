@@ -10,18 +10,18 @@ export const dashboardController = {
   }),
 
   getInventory: asyncHandler(async (_req: Request, res: Response) => {
-    const inventory = await dashboardRepository.getInventoryStatus();
+    const inventory = await dashboardRepository.getInventoryComposition();
     res.json({ success: true, data: inventory });
   }),
 
   getAnomalies: asyncHandler(async (req: Request, res: Response) => {
-    const days = parseInt(String(req.query.days || '7'), 10);
-    const stats = await dashboardRepository.getAnomalyStats(days);
+    const hours = parseInt(String(req.query.hours || '24'), 10);
+    const stats = await dashboardRepository.getAnomalyTimeline(hours);
     res.json({ success: true, data: stats });
   }),
 
   getTrend: asyncHandler(async (req: Request, res: Response) => {
-    const days = parseInt(String(req.query.days || '30'), 10);
+    const days = parseInt(String(req.query.days || '7'), 10);
     const trend = await dashboardRepository.getProductionTrend(days);
     res.json({ success: true, data: trend });
   }),

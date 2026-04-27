@@ -21,19 +21,19 @@ interface AnomalyTimelineProps {
 const CustomTooltip = ({
   active,
   payload,
-  label,
 }: {
   active?: boolean;
-  payload?: Array<{ value: number }>;
+  payload?: Array<{ value: number; payload: { timestamp: string } }>;
   label?: string;
 }) => {
-  if (!active || !payload?.length || !label) return null;
+  if (!active || !payload?.length) return null;
+
+  const iso = payload[0]?.payload?.timestamp;
+  const timeLabel = iso ? format(parseISO(iso), 'MM/dd HH:mm', { locale: ko }) : '';
 
   return (
     <div className="bg-white rounded-lg border border-gray-200 shadow-lg p-3 text-sm">
-      <p className="font-medium text-gray-900 mb-1">
-        {format(parseISO(label), 'MM/dd HH:mm', { locale: ko })}
-      </p>
+      <p className="font-medium text-gray-900 mb-1">{timeLabel}</p>
       <p className="text-danger font-medium">{payload[0].value}건 이상감지</p>
     </div>
   );

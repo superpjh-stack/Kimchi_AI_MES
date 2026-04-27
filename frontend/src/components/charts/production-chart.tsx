@@ -23,19 +23,19 @@ interface ProductionChartProps {
 const CustomTooltip = ({
   active,
   payload,
-  label,
 }: {
   active?: boolean;
-  payload?: Array<{ name: string; value: number; color: string }>;
+  payload?: Array<{ name: string; value: number; color: string; payload: { date: string } }>;
   label?: string;
 }) => {
-  if (!active || !payload || !label) return null;
+  if (!active || !payload?.length) return null;
+
+  const isoDate = payload[0]?.payload?.date;
+  const dateLabel = isoDate ? format(parseISO(isoDate), 'MM/dd (EEE)', { locale: ko }) : '';
 
   return (
     <div className="bg-white rounded-lg border border-gray-200 shadow-lg p-3 text-sm">
-      <p className="font-medium text-gray-900 mb-2">
-        {format(parseISO(label), 'MM/dd (EEE)', { locale: ko })}
-      </p>
+      <p className="font-medium text-gray-900 mb-2">{dateLabel}</p>
       {payload.map((entry) => (
         <div key={entry.name} className="flex items-center gap-2 text-gray-600">
           <span

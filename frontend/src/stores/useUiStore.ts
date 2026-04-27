@@ -1,36 +1,24 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 
-type ActiveModule =
-  | 'dashboard'
-  | 'incoming'
-  | 'inventory'
-  | 'production'
-  | 'quality'
-  | 'shipment'
-  | 'ai-monitor'
-  | 'reports'
-  | 'settings'
-  | 'users';
-
 type Theme = 'light' | 'dark' | 'system';
 
 interface UiState {
   sidebarCollapsed: boolean;
   sidebarMobileOpen: boolean;
-  activeModule: ActiveModule;
   theme: Theme;
   unreadAnomalyCount: number;
+  hiddenGroups: string[];
 
   toggleSidebar: () => void;
   setSidebarCollapsed: (collapsed: boolean) => void;
   toggleMobileSidebar: () => void;
   setMobileSidebarOpen: (open: boolean) => void;
-  setActiveModule: (module: ActiveModule) => void;
   setTheme: (theme: Theme) => void;
   setUnreadAnomalyCount: (count: number) => void;
   incrementAnomalyCount: () => void;
   clearAnomalyCount: () => void;
+  toggleGroupVisibility: (id: string) => void;
 }
 
 export const useUiStore = create<UiState>()(
@@ -38,9 +26,9 @@ export const useUiStore = create<UiState>()(
     (set) => ({
       sidebarCollapsed: false,
       sidebarMobileOpen: false,
-      activeModule: 'dashboard',
       theme: 'light',
       unreadAnomalyCount: 0,
+      hiddenGroups: [],
 
       toggleSidebar: () =>
         set((state) => ({ sidebarCollapsed: !state.sidebarCollapsed })),
@@ -54,9 +42,6 @@ export const useUiStore = create<UiState>()(
       setMobileSidebarOpen: (open) =>
         set({ sidebarMobileOpen: open }),
 
-      setActiveModule: (module) =>
-        set({ activeModule: module }),
-
       setTheme: (theme) =>
         set({ theme }),
 
@@ -68,6 +53,13 @@ export const useUiStore = create<UiState>()(
 
       clearAnomalyCount: () =>
         set({ unreadAnomalyCount: 0 }),
+
+      toggleGroupVisibility: (id) =>
+        set((state) => ({
+          hiddenGroups: state.hiddenGroups.includes(id)
+            ? state.hiddenGroups.filter((g) => g !== id)
+            : [...state.hiddenGroups, id],
+        })),
     }),
     {
       name: 'kimchi-mes-ui',
@@ -75,6 +67,7 @@ export const useUiStore = create<UiState>()(
       partialize: (state) => ({
         sidebarCollapsed: state.sidebarCollapsed,
         theme: state.theme,
+        hiddenGroups: state.hiddenGroups,
       }),
     }
   )

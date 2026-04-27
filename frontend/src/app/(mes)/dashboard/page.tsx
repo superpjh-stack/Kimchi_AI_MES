@@ -231,7 +231,9 @@ export default function DashboardPage() {
                       </div>
                       <p className="text-xs text-gray-500 truncate">{anomaly.description}</p>
                       <p className="text-xs text-gray-400 mt-1">
-                        {format(new Date(anomaly.detectedAt), 'MM/dd HH:mm:ss', { locale: ko })}
+                        {anomaly.detectedAt
+                          ? format(new Date(anomaly.detectedAt), 'MM/dd HH:mm:ss', { locale: ko })
+                          : '-'}
                       </p>
                     </div>
                   </div>

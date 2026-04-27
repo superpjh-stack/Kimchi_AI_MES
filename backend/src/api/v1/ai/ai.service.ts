@@ -259,11 +259,291 @@ export const aiService = {
 
   getCircuitBreakerStatus() {
     return {
+      status: circuitBreaker.isOpen ? 'circuit_open' : 'healthy',
+      circuitBreakerState: circuitBreaker.isOpen ? 'open' : 'closed',
       isOpen: circuitBreaker.isOpen,
       failures: circuitBreaker.failures,
+      lastCheck: new Date().toISOString(),
+      responseTime: 0,
       lastFailureTime: circuitBreaker.lastFailureTime
         ? new Date(circuitBreaker.lastFailureTime).toISOString()
         : null,
     };
   },
+
+  async getAnomalyList({
+    offset,
+    limit,
+    severity,
+    status,
+    startDate,
+    endDate,
+  }: {
+    offset: number;
+    limit: number;
+    severity?: string;
+    status?: string;
+    startDate?: string;
+    endDate?: string;
+  }) {
+    const conditions: string[] = ['al.is_deleted = FALSE'];
+    const params: unknown[] = [];
+    let idx = 1;
+
+    if (severity) { conditions.push(`al.severity = $${idx++}`); params.push(severity); }
+
+    // Map frontend status values to DB enum values
+    if (status) {
+      const dbStatus = status === 'OPEN' ? 'ACTIVE' : status === 'FALSE_POSITIVE' ? 'IGNORED' : status;
+      conditions.push(`al.status = $${idx++}`);
+      params.push(dbStatus);
+    }
+    if (startDate) { conditions.push(`al.detected_at >= $${idx++}`); params.push(startDate); }
+    if (endDate) { conditions.push(`al.detected_at <= $${idx++}`); params.push(endDate); }
+
+    const where = `WHERE ${conditions.join(' AND ')}`;
+
+    const countResult = await query<{ count: string }>(
+      `SELECT COUNT(*) FROM anomaly_log al ${where}`,
+      params
+    );
+
+    const rows = await query(
+      `SELECT al.anomaly_id, al.detected_at, al.severity, al.status,
+              al.anomaly_type, al.title, al.description,
+              al.confidence_score, al.sensor_data,
+              al.acknowledged_at, al.resolved_at,
+              al.equipment_id,
+              e.equipment_name, e.equipment_code
+       FROM anomaly_log al
+       LEFT JOIN equipment e ON e.equipment_id = al.equipment_id
+       ${where}
+       ORDER BY al.detected_at DESC
+       LIMIT $${idx++} OFFSET $${idx++}`,
+      [...params, limit, offset]
+    );
+
+    return {
+      data: rows.rows.map(mapAnomalyRow),
+      total: parseInt(countResult.rows[0]?.count ?? '0', 10),
+    };
+  },
+
+  async getRecentAnomalies(limit: number) {
+    const rows = await query(
+      `SELECT al.anomaly_id, al.detected_at, al.severity, al.status,
+              al.anomaly_type, al.title, al.description,
+              al.confidence_score, al.sensor_data,
+              al.acknowledged_at, al.resolved_at,
+              al.equipment_id,
+              e.equipment_name, e.equipment_code
+       FROM anomaly_log al
+       LEFT JOIN equipment e ON e.equipment_id = al.equipment_id
+       WHERE al.is_deleted = FALSE
+       ORDER BY al.detected_at DESC
+       LIMIT $1`,
+      [limit]
+    );
+    return rows.rows.map(mapAnomalyRow);
+  },
+
+  async getAnomalyStats() {
+    const result = await query(
+      `SELECT
+         COUNT(*) AS total,
+         COUNT(*) FILTER (WHERE status = 'ACTIVE') AS open,
+         COUNT(*) FILTER (WHERE status = 'ACKNOWLEDGED') AS acknowledged,
+         COUNT(*) FILTER (WHERE status = 'RESOLVED') AS resolved,
+         COUNT(*) FILTER (WHERE severity = 'CRITICAL') AS critical_count,
+         json_object_agg(severity, cnt) AS by_severity
+       FROM (
+         SELECT severity, status, COUNT(*) AS cnt
+         FROM anomaly_log
+         WHERE is_deleted = FALSE
+         GROUP BY severity, status
+       ) sub`
+    );
+    const r = result.rows[0] ?? {};
+    return {
+      total: parseInt(r.total ?? '0', 10),
+      open: parseInt(r.open ?? '0', 10),
+      acknowledged: parseInt(r.acknowledged ?? '0', 10),
+      resolved: parseInt(r.resolved ?? '0', 10),
+      criticalCount: parseInt(r.critical_count ?? '0', 10),
+      bySeverity: r.by_severity ?? {},
+    };
+  },
+
+  async acknowledgeAnomaly(id: string, userId: string) {
+    const result = await query(
+      `UPDATE anomaly_log
+       SET status = 'ACKNOWLEDGED', acknowledged_at = NOW(), acknowledged_by = $2, updated_at = NOW()
+       WHERE anomaly_id = $1 AND is_deleted = FALSE
+       RETURNING anomaly_id, status, acknowledged_at`,
+      [id, userId]
+    );
+    if (!result.rows[0]) throw new Error('Anomaly not found');
+    return result.rows[0];
+  },
+
+  async resolveAnomaly(id: string, userId: string, resolution: string) {
+    const result = await query(
+      `UPDATE anomaly_log
+       SET status = 'RESOLVED', resolved_at = NOW(), resolved_by = $2, resolve_action = $3, updated_at = NOW()
+       WHERE anomaly_id = $1 AND is_deleted = FALSE
+       RETURNING anomaly_id, status, resolved_at`,
+      [id, userId, resolution]
+    );
+    if (!result.rows[0]) throw new Error('Anomaly not found');
+    return result.rows[0];
+  },
+
+  async getQualityPredictions({ offset, limit }: { offset: number; limit: number }) {
+    const countResult = await query<{ count: string }>(
+      `SELECT COUNT(*) FROM quality_prediction_log WHERE is_deleted = FALSE`
+    );
+    const rows = await query(
+      `SELECT prediction_id, lot_id, lot_number, predicted_grade, confidence, factors, predicted_at, actual_grade
+       FROM quality_prediction_log
+       WHERE is_deleted = FALSE
+       ORDER BY predicted_at DESC
+       LIMIT $1 OFFSET $2`,
+      [limit, offset]
+    );
+    return {
+      data: rows.rows.map((r: {
+        prediction_id: string; lot_id: string; lot_number: string;
+        predicted_grade: string; confidence: string; factors: string[];
+        predicted_at: string; actual_grade: string | null;
+      }) => ({
+        id: String(r.prediction_id),
+        lotId: String(r.lot_id ?? ''),
+        lotNumber: r.lot_number,
+        predictedGrade: r.predicted_grade,
+        confidence: parseFloat(r.confidence),
+        factors: r.factors ?? [],
+        predictedAt: r.predicted_at,
+        actualGrade: r.actual_grade ?? undefined,
+      })),
+      total: parseInt(countResult.rows[0]?.count ?? '0', 10),
+    };
+  },
+
+  async getProductionOptimizations() {
+    return [];
+  },
+
+  async getChatMessages({ offset, limit, userId }: { offset: number; limit: number; userId?: string }) {
+    const conditions = userId ? ['user_id = $1'] : [];
+    const params: unknown[] = userId ? [userId] : [];
+    let idx = params.length + 1;
+    const where = conditions.length ? `WHERE ${conditions.join(' AND ')}` : '';
+
+    const countResult = await query<{ count: string }>(
+      `SELECT COUNT(*) FROM ai_chat_log ${where}`,
+      params
+    );
+    const rows = await query(
+      `SELECT chat_id, user_id, role, content, context, created_at
+       FROM ai_chat_log ${where}
+       ORDER BY created_at DESC
+       LIMIT $${idx++} OFFSET $${idx++}`,
+      [...params, limit, offset]
+    );
+    return {
+      data: rows.rows.map((r: {
+        chat_id: string; user_id: string; role: string; content: string; context: unknown; created_at: string;
+      }) => ({
+        id: String(r.chat_id),
+        userId: String(r.user_id ?? ''),
+        role: r.role,
+        content: r.content,
+        context: r.context,
+        createdAt: r.created_at,
+      })),
+      total: parseInt(countResult.rows[0]?.count ?? '0', 10),
+    };
+  },
+
+  async saveChatMessage(userId: string, role: 'user' | 'assistant', content: string, context?: unknown) {
+    const result = await query(
+      `INSERT INTO ai_chat_log (user_id, role, content, context)
+       VALUES ($1, $2, $3, $4)
+       RETURNING chat_id, role, content, created_at`,
+      [userId, role, content, JSON.stringify(context ?? {})]
+    );
+    return result.rows[0];
+  },
+
+  async getAgentLogs({ offset, limit, agentType }: { offset: number; limit: number; agentType?: string }) {
+    const conditions: string[] = [];
+    const params: unknown[] = [];
+    let idx = 1;
+
+    if (agentType) { conditions.push(`agent_type = $${idx++}`); params.push(agentType); }
+
+    const where = conditions.length ? `WHERE ${conditions.join(' AND ')}` : '';
+
+    const countResult = await query<{ count: string }>(
+      `SELECT COUNT(*) FROM ai_agent_log ${where}`,
+      params
+    );
+    const rows = await query(
+      `SELECT log_id, agent_type, action, input_summary, output_summary, processing_time_ms, status, created_at
+       FROM ai_agent_log ${where}
+       ORDER BY created_at DESC
+       LIMIT $${idx++} OFFSET $${idx++}`,
+      [...params, limit, offset]
+    );
+    return {
+      data: rows.rows.map((r: {
+        log_id: string; agent_type: string; action: string;
+        input_summary: string; output_summary: string;
+        processing_time_ms: number; status: string; created_at: string;
+      }) => ({
+        id: String(r.log_id),
+        agentType: r.agent_type,
+        action: r.action,
+        inputSummary: r.input_summary,
+        outputSummary: r.output_summary,
+        processingTimeMs: r.processing_time_ms,
+        status: r.status,
+        createdAt: r.created_at,
+      })),
+      total: parseInt(countResult.rows[0]?.count ?? '0', 10),
+    };
+  },
 };
+
+function mapAnomalyRow(r: {
+  anomaly_id: string; detected_at: string; severity: string; status: string;
+  anomaly_type: string; title: string; description: string;
+  confidence_score: string; sensor_data: Record<string, unknown>;
+  acknowledged_at: string | null; resolved_at: string | null;
+  equipment_id: string | null; equipment_name: string | null; equipment_code: string | null;
+  created_at?: string;
+}) {
+  const statusMap: Record<string, string> = {
+    ACTIVE: 'OPEN', ACKNOWLEDGED: 'ACKNOWLEDGED', RESOLVED: 'RESOLVED', IGNORED: 'FALSE_POSITIVE',
+  };
+  return {
+    id: String(r.anomaly_id),
+    equipmentId: r.equipment_id ? String(r.equipment_id) : '',
+    equipment: {
+      id: r.equipment_id ? String(r.equipment_id) : '',
+      code: r.equipment_code ?? '',
+      name: r.equipment_name ?? '미상',
+    },
+    sensorType: r.anomaly_type,
+    detectedValue: parseFloat(String(r.sensor_data?.detected_value ?? r.confidence_score ?? 0)),
+    threshold: parseFloat(String(r.sensor_data?.threshold ?? 0)),
+    severity: r.severity,
+    status: statusMap[r.status] ?? r.status,
+    description: r.description,
+    notes: r.description,
+    detectedAt: r.detected_at,
+    acknowledgedAt: r.acknowledged_at ?? undefined,
+    resolvedAt: r.resolved_at ?? undefined,
+    createdAt: r.created_at ?? r.detected_at,
+  };
+}

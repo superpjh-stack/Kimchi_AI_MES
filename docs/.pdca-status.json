@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "lastUpdated": "2026-04-25T06:54:43.174Z",
+  "lastUpdated": "2026-04-27T02:11:17.623Z",
   "activeFeatures": [
     "scripts",
     "config",
@@ -131,7 +131,7 @@
       "documents": {},
       "timestamps": {
         "started": "2026-04-24T02:07:39.859Z",
-        "lastUpdated": "2026-04-25T06:51:41.898Z"
+        "lastUpdated": "2026-04-27T02:04:46.343Z"
       },
       "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\lib\\api-client.ts"
     },
@@ -183,9 +183,9 @@
       "documents": {},
       "timestamps": {
         "started": "2026-04-24T02:09:11.797Z",
-        "lastUpdated": "2026-04-25T04:53:14.668Z"
+        "lastUpdated": "2026-04-25T07:41:58.738Z"
       },
-      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\stores\\useAuthStore.ts"
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\stores\\useUiStore.ts"
     },
     "schemas": {
       "phase": "do",
@@ -313,9 +313,9 @@
       "documents": {},
       "timestamps": {
         "started": "2026-04-24T02:13:27.889Z",
-        "lastUpdated": "2026-04-24T02:14:23.507Z"
+        "lastUpdated": "2026-04-27T02:11:10.171Z"
       },
-      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\components\\charts\\inventory-pie.tsx"
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\components\\charts\\anomaly-timeline.tsx"
     },
     "shipment": {
       "phase": "do",
@@ -339,9 +339,9 @@
       "documents": {},
       "timestamps": {
         "started": "2026-04-24T02:14:38.567Z",
-        "lastUpdated": "2026-04-25T02:22:32.902Z"
+        "lastUpdated": "2026-04-27T02:11:17.623Z"
       },
-      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\app\\(mes)\\kpi\\dashboard\\page.tsx"
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\app\\(mes)\\dashboard\\page.tsx"
     },
     "layout": {
       "phase": "do",
@@ -352,7 +352,7 @@
       "documents": {},
       "timestamps": {
         "started": "2026-04-24T02:14:55.126Z",
-        "lastUpdated": "2026-04-25T02:46:52.610Z"
+        "lastUpdated": "2026-04-25T07:43:12.620Z"
       },
       "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\components\\layout\\sidebar.tsx"
     },
@@ -365,9 +365,9 @@
       "documents": {},
       "timestamps": {
         "started": "2026-04-24T02:15:20.206Z",
-        "lastUpdated": "2026-04-25T05:57:28.279Z"
+        "lastUpdated": "2026-04-25T22:48:22.828Z"
       },
-      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\backend\\src\\api\\v1\\ai\\ai.service.ts"
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\backend\\src\\api\\v1\\ai\\ai.routes.ts"
     },
     "(auth)": {
       "phase": "do",
@@ -378,7 +378,7 @@
       "documents": {},
       "timestamps": {
         "started": "2026-04-24T02:15:42.959Z",
-        "lastUpdated": "2026-04-24T02:15:42.959Z"
+        "lastUpdated": "2026-04-27T02:04:58.479Z"
       },
       "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\app\\(auth)\\layout.tsx"
     },
@@ -417,7 +417,7 @@
       "documents": {},
       "timestamps": {
         "started": "2026-04-24T02:16:06.192Z",
-        "lastUpdated": "2026-04-24T02:16:06.192Z"
+        "lastUpdated": "2026-04-27T01:24:18.467Z"
       },
       "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\frontend\\src\\app\\(mes)\\layout.tsx"
     },
@@ -443,9 +443,9 @@
       "documents": {},
       "timestamps": {
         "started": "2026-04-24T02:17:12.826Z",
-        "lastUpdated": "2026-04-24T23:50:46.171Z"
+        "lastUpdated": "2026-04-27T01:25:38.739Z"
       },
-      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\backend\\src\\db\\seed-dev.ts"
+      "lastFile": "C:\\gerardo\\01 SmallSF\\KImchi_AI_MES\\backend\\src\\db\\migrate.ts"
     },
     "[id]": {
       "phase": "do",
@@ -924,7 +924,7 @@
   "session": {
     "startedAt": "2026-04-24T00:56:39.883Z",
     "onboardingCompleted": false,
-    "lastActivity": "2026-04-25T06:54:43.174Z"
+    "lastActivity": "2026-04-27T02:11:17.623Z"
   },
   "history": [
     {
@@ -3168,6 +3168,102 @@
     {
       "timestamp": "2026-04-25T06:54:43.174Z",
       "feature": "logs",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T07:41:58.738Z",
+      "feature": "stores",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T07:42:05.280Z",
+      "feature": "layout",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T07:43:12.620Z",
+      "feature": "layout",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T22:13:14.673Z",
+      "feature": "dashboard",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T22:15:19.880Z",
+      "feature": "dashboard",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T22:15:49.479Z",
+      "feature": "dashboard",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T22:47:46.564Z",
+      "feature": "ai",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T22:48:10.900Z",
+      "feature": "ai",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-25T22:48:22.828Z",
+      "feature": "ai",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-27T01:24:18.467Z",
+      "feature": "(mes)",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-27T01:25:38.739Z",
+      "feature": "db",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-27T02:04:46.343Z",
+      "feature": "frontend",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-27T02:04:58.479Z",
+      "feature": "(auth)",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-27T02:11:03.763Z",
+      "feature": "charts",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-27T02:11:10.171Z",
+      "feature": "charts",
+      "phase": "do",
+      "action": "updated"
+    },
+    {
+      "timestamp": "2026-04-27T02:11:17.623Z",
+      "feature": "dashboard",
       "phase": "do",
       "action": "updated"
     }
